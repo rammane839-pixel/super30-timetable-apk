@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SUPER 30 ACADEMY, KARAD | Smart Timetable App</title>
+
+  <!-- PWA Web App Meta Tags & Dynamic Manifest -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SUPER 30">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: 'var(--brand-50)',
+              100: 'var(--brand-100)',
+              200: 'var(--brand-200)',
+              500: 'var(--brand-500)',
+              600: 'var(--brand-600)',
+              700: 'var(--brand-700)',
+              800: 'var(--brand-800)',
+              900: 'var(--brand-900)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --brand-50: #eff6ff;
+      --brand-100: #dbeafe;
+      --brand-200: #bfdbfe;
+      --brand-500: #2563eb;
+      --brand-600: #1d4ed8;
+      --brand-700: #1e40af;
+      --brand-800: #1e3a8a;
+      --brand-900: #172554;
+      --bg-body: #e2e8f0;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Strictly constrain app shell to mobile portrait width */
+    .mobile-shell {
+      width: 100%;
+      max-width: 430px;
+      margin-left: auto;
+      margin-right: auto;
+      min-height: 100dvh;
+      box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.25);
+    }
+
+    /* Mobile-optimized select styles */
+    .mobile-select {
+      max-width: 100%;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* Table Styles */
+    .table-modern thead tr {
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      color: #ffffff;
+    }
+    .table-gold thead tr {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #facc15;
+      border-bottom: 2px solid #eab308;
+    }
+    .table-clean thead tr {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .table-aurora thead tr {
+      background: linear-gradient(135deg, #097969, #0ea5e9, #6366f1);
+      color: #ffffff;
+    }
+    .table-sunset thead tr {
+      background: linear-gradient(135deg, #f43f5e, #f97316, #eab308);
+      color: #ffffff;
+    }
+    .table-cyberpunk thead tr {
+      background: linear-gradient(135deg, #a21caf, #3b82f6, #06b6d4);
+      color: #ffffff;
+    }
+    .table-cosmic thead tr {
+      background: linear-gradient(135deg, #312e81, #701a75, #431407);
+      color: #fde047;
+      border-bottom: 2px solid #f59e0b;
+    }
+    .table-emerald-glow thead tr {
+      background: linear-gradient(135deg, #064e3b, #047857, #10b981);
+      color: #ffffff;
+    }
+
+    body[data-theme="blue"] { --bg-body: #f8fafc; }
+    body[data-theme="aurora"] { --bg-body: #f0fdfa; }
+    body[data-theme="sunset"] { --bg-body: #fff7ed; }
+    body[data-theme="cyberpunk"] { --bg-body: #faf5ff; }
+    body[data-theme="emerald-glow"] { --bg-body: #f0fdf4; }
+    body[data-theme="cosmic"] { --bg-body: #050811; color: #e2e8f0; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        position: absolute; left: 0; top: 0; width: 100% !important; margin: 0 !important; padding: 0 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body data-theme="blue" class="text-slate-800 antialiased min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- ============================================================== -->
+  <!-- 1. INTRO SPLASH OVERLAY -->
+  <!-- ============================================================== -->
+  <div id="welcomeSplash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-6 transition-all duration-500 cursor-pointer" onclick="enterAppNow()">
+    <div class="relative max-w-md w-full text-center flex flex-col items-center">
+      <div class="w-24 h-24 mb-4 rounded-3xl bg-gradient-to-tr from-amber-400 via-blue-500 to-indigo-600 p-[2px] shadow-2xl shadow-blue-500/30">
+        <div class="w-full h-full bg-slate-950 rounded-[22px] flex flex-col items-center justify-center p-2">
+          <i data-lucide="graduation-cap" class="w-10 h-10 text-amber-400"></i>
+          <span class="text-[10px] font-black tracking-widest text-blue-200 mt-1 uppercase">SUPER 30</span>
+        </div>
+      </div>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/20 text-blue-300 text-xs font-semibold mb-2">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i> Smart Academy WebApp
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black font-display text-white mb-1">
+        SUPER 30 ACADEMY
+      </h1>
+      <p class="text-xs font-extrabold text-amber-400 tracking-widest uppercase mb-4">KARAD &bull; JEE &bull; NEET &bull; MHT-CET</p>
+
+      <div class="py-2 px-4 rounded-xl bg-white/5 border border-white/10 mb-6 flex items-center justify-center gap-2">
+        <i data-lucide="award" class="w-4 h-4 text-amber-400"></i>
+        <span class="text-xs font-bold text-amber-300">Created by Ram Sir</span>
+      </div>
+
+      <button class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-lg flex items-center gap-2">
+        <span>Open Timetable WebApp</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+      <span class="mt-3 text-[11px] text-slate-400">Click anywhere to launch</span>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- 2. NAVBAR -->
+  <!-- ============================================================== -->
+  <div class="mobile-shell bg-slate-50/95 flex flex-col relative shadow-2xl">
+  <header class="sticky top-0 z-40 bg-white/95 border-b border-slate-200 backdrop-blur-md">
+    <div class="w-full px-3">
+      <div class="flex items-center justify-between h-14">
+
+        <!-- Academy Branding -->
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-800 flex items-center justify-center text-white shadow-md flex-shrink-0">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-300"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-black tracking-tight text-slate-900 font-display truncate">
+                SUPER 30 ACADEMY
+              </span>
+              <span class="px-1.5 py-0.5 text-[9px] font-black bg-amber-100 text-amber-900 rounded border border-amber-300/60 uppercase flex-shrink-0">
+                Karad
+              </span>
+            </div>
+            <p class="text-[10px] text-blue-600 font-bold flex items-center gap-1 truncate">
+              <span>Created by Ram Sir</span>
+              <span class="text-slate-300">&bull;</span>
+              <span class="text-[10px] text-slate-500 font-normal" id="headerLiveClock">--:--</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Action Items -->
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <!-- Install WebApp Button -->
+          <button id="pwaInstallBtn" onclick="triggerPwaInstall()" class="hidden px-2 py-1 text-[10px] font-extrabold rounded-lg bg-amber-400 hover:bg-amber-500 text-slate-950 flex items-center gap-1 shadow-sm">
+            <i data-lucide="download" class="w-3 h-3"></i>
+            <span>Install</span>
+          </button>
+
+          <button onclick="switchTab('view-export')" class="px-2.5 py-1.5 text-[11px] font-bold rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-1 shadow-sm">
+            <i data-lucide="image" class="w-3.5 h-3.5"></i>
+            <span>PNG</span>
+          </button>
+
+          <button onclick="shareViaWhatsApp()" class="p-1.5 text-[11px] font-bold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1 shadow-sm" title="Share via WhatsApp">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex space-x-1 overflow-x-auto pb-1.5 border-t border-slate-100">
+        <button onclick="switchTab('edit-timetable')" id="tab-edit-timetable" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 whitespace-nowrap bg-blue-50 text-blue-700 flex-shrink-0">
+          <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit Timetable
+        </button>
+        <button onclick="switchTab('view-export')" id="tab-view-export" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap text-slate-600 hover:bg-slate-100 flex-shrink-0">
+          <i data-lucide="eye" class="w-3.5 h-3.5"></i> View & Export PNG
+        </button>
+        <button onclick="switchTab('settings')" id="tab-settings" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap text-slate-600 hover:bg-slate-100 flex-shrink-0">
+          <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Faculty & Batches
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================== -->
+  <!-- 3. MAIN CONTENT CONTAINER -->
+  <!-- ============================================================== -->
+  <main class="flex-1 w-full p-2.5 space-y-3.5">
+
+    <!-- ============================================================== -->
+    <!-- TAB 1: EDIT TIMETABLE (DEDICATED EDITOR ONLY) -->
+    <!-- ============================================================== -->
+    <div id="section-edit-timetable" class="space-y-4">
+
+      <!-- Top Controls Card -->
+      <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Batch / Class Selector -->
+            <div>
+              <label class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-1">Batch / Class</label>
+              <select id="editClassSelect" onchange="onEditClassChange(this.value)" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500">
+              </select>
+            </div>
+
+            <!-- Date Selector -->
+            <div>
+              <label class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-1">Schedule Date</label>
+              <div class="flex items-center gap-1">
+                <input type="date" id="activeDateInput" onchange="onDateChange(this.value)" class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500">
+                <button onclick="setTodayDate()" class="px-2.5 py-1.5 text-[11px] font-bold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">Today</button>
+                <button onclick="setTomorrowDate()" class="px-2.5 py-1.5 text-[11px] font-bold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">Tmrw</button>
+              </div>
+            </div>
+
+            <!-- Table Palette -->
+            <div>
+              <label class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-1">Color Palette</label>
+              <select id="activeTablePreset" onchange="changeTableStyle(this.value)" class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-slate-800 outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="modern">Royal Blue Gradient</option>
+                <option value="aurora">Aurora Borealis</option>
+                <option value="sunset">Solar Sunset</option>
+                <option value="cyberpunk">Neon Cyberpunk</option>
+                <option value="emerald-glow">Emerald Glow</option>
+                <option value="cosmic">Cosmic Nebula</option>
+                <option value="gold">Academic Navy & Gold</option>
+                <option value="clean">Minimalist Slate</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openAddNewSlotModal()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs flex items-center gap-1 shadow-sm" title="Add time slot to this schedule">
+              <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+              <span>+ Add Slot</span>
+            </button>
+            <button onclick="openCopyDateModal()" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold rounded-xl text-xs flex items-center gap-1 shadow-sm">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy Day</span>
+            </button>
+            <button onclick="clearAllRowsForCurrentDay()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold rounded-xl text-xs flex items-center gap-1" title="Empty all teacher and subject assignments">
+              <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+              <span>Empty All</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Guidance Banner -->
+        <div class="flex flex-wrap items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500 gap-2">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1 font-bold text-emerald-600">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Available Faculty
+            </span>
+            <span class="inline-flex items-center gap-1 font-bold text-rose-600">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span> Busy in Another Batch
+            </span>
+          </div>
+          <div class="text-slate-400 italic">
+            Note: Study Sessions are teacher-free self-study/DPP blocks.
+          </div>
+        </div>
+      </div>
+
+      <!-- EDITABLE TIMETABLE TABLE -->
+      <div class="max-w-4xl mx-auto w-full bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden p-4 sm:p-5">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900 uppercase tracking-wide" id="editHeaderBatchName">Batch Schedule</h2>
+            <p class="text-xs text-blue-600 font-bold" id="editHeaderDateDisplay">Date: --</p>
+          </div>
+          <button onclick="switchTab('view-export')" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100 flex items-center gap-1 border border-blue-200">
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i> Preview & Download
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table id="mainTimetable" class="w-full text-left border-collapse table-modern">
+            <thead>
+              <tr class="rounded-xl text-[11px] uppercase tracking-wider font-extrabold">
+                <th class="py-2.5 px-3 rounded-l-xl w-44 sm:w-48">Time Slot</th>
+                <th class="py-2.5 px-3 w-28">Category</th>
+                <th class="py-2.5 px-3">Faculty / Details</th>
+                <th class="py-2.5 px-3">Subject</th>
+                <th class="py-2.5 px-3 text-right rounded-r-xl w-28 no-print">Row Actions</th>
+              </tr>
+            </thead>
+            <tbody id="editTableBody" class="divide-y divide-slate-100 text-xs font-medium">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div id="editEmptyNotice" class="hidden py-10 text-center">
+          <i data-lucide="calendar-x" class="w-9 h-9 mx-auto text-slate-300 mb-2"></i>
+          <h4 class="text-sm font-bold text-slate-700">No time slots for this batch on this date</h4>
+          <p class="text-xs text-slate-400 mt-1 mb-3">Add a slot below to begin scheduling.</p>
+          <button onclick="openAddNewSlotModal()" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700">
+            + Add Time Slot
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================== -->
+    <!-- TAB 2: VIEW & EXPORT TIMETABLE IMAGE (TEACHER-WISE & CLASS-WISE) -->
+    <!-- ============================================================== -->
+    <div id="section-view-export" class="hidden space-y-4">
+      
+      <!-- View Filters: Class-wise vs Teacher-wise -->
+      <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Mode Switch -->
+            <div>
+              <label class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-1">View Mode</label>
+              <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200">
+                <button id="viewFilterClassBtn" onclick="setViewMode('class')" class="px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 bg-white text-blue-700 shadow-sm">
+                  <i data-lucide="school" class="w-3.5 h-3.5"></i> Class-wise
+                </button>
+                <button id="viewFilterTeacherBtn" onclick="setViewMode('teacher')" class="px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1 text-slate-600 hover:text-slate-900">
+                  <i data-lucide="user-check" class="w-3.5 h-3.5"></i> Teacher-wise
+                </button>
+              </div>
+            </div>
+
+            <!-- Class Picker -->
+            <div id="viewClassPickerWrapper">
+              <label class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-1">Select Batch</label>
+              <select id="viewClassSelect" onchange="onViewClassChange(this.value)" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500">
+              </select>
+            </div>
+
+            <!-- Teacher Picker -->
+            <div id="viewTeacherPickerWrapper" class="hidden">
+              <label class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-1">Select Faculty</label>
+              <select id="viewTeacherSelect" onchange="onViewTeacherChange(this.value)" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-xs font-bold text-amber-900 outline-none focus:ring-2 focus:ring-amber-500">
+              </select>
+            </div>
+
+            <!-- Date Picker for Viewing -->
+            <div>
+              <label class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-1">Date</label>
+              <input type="date" id="viewDateInput" onchange="onDateChange(this.value)" class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+          </div>
+
+          <!-- Download Action Buttons -->
+          <div class="flex items-center gap-2">
+            <button onclick="downloadTimetablePNG()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 shadow-md shadow-blue-500/20">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Download Image (PNG)</span>
+            </button>
+            <button onclick="window.print()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl text-xs flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>Print</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RENDERABLE EXPORT CANVAS CONTAINER -->
+      <div id="print-area" class="max-w-4xl mx-auto w-full bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div id="renderableContainer" class="p-5 bg-white">
+          
+          <!-- Official Academy Letterhead -->
+          <div class="pb-3 mb-3 border-b-2 border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+              <div class="w-12 h-12 rounded-2xl bg-blue-700 flex items-center justify-center text-amber-300 font-black text-lg shadow-sm">
+                S30
+              </div>
+              <div>
+                <h1 class="text-lg font-black text-slate-900 uppercase font-display tracking-tight leading-tight">SUPER 30 ACADEMY, KARAD</h1>
+                <p class="text-xs text-blue-700 font-extrabold uppercase tracking-wide">
+                  Smart Timetable &bull; Created by Ram Sir
+                </p>
+              </div>
+            </div>
+
+            <div class="text-center sm:text-right">
+              <span id="viewDisplayBadge" class="inline-block px-3 py-1 rounded-full text-xs font-black bg-blue-100 text-blue-800 border border-blue-200 uppercase tracking-wider">
+                Class Schedule
+              </span>
+              <div class="text-xs font-bold text-slate-600 mt-1" id="viewDisplaySubtext">Date: --</div>
+            </div>
+          </div>
+
+          <!-- Printable / Exportable View Table -->
+          <div class="overflow-x-auto">
+            <table id="viewTimetable" class="w-full text-left border-collapse table-modern">
+              <thead>
+                <tr class="rounded-xl text-[11px] uppercase tracking-wider font-extrabold">
+                  <th class="py-2.5 px-3 rounded-l-xl w-44 sm:w-48">Time Slot</th>
+                  <th class="py-2.5 px-3" id="viewTableCol2">Teacher</th>
+                  <th class="py-2.5 px-3 rounded-r-xl" id="viewTableCol3">Subject</th>
+                </tr>
+              </thead>
+              <tbody id="viewTableBody" class="divide-y divide-slate-100 text-xs font-medium">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Footer Signature Stamp -->
+          <div class="mt-5 pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-1">
+            <span>SUPER 30 ACADEMY, KARAD &bull; JEE | NEET | MHT-CET</span>
+            <span class="font-extrabold text-blue-700">Created by Ram Sir</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- TAB 3: SETTINGS & MASTERS -->
+    <!-- ============================================================== -->
+    <div id="section-settings" class="hidden space-y-6">
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200">
+        <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <i data-lucide="sliders" class="w-5 h-5 text-blue-600"></i> Academy Master Data Management
+        </h2>
+        <p class="text-xs text-slate-500 mt-1">Configure class batches, faculty members, and curriculum subjects for SUPER 30 ACADEMY, KARAD.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- 1. Manage Batches -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-black uppercase text-slate-600">Batches / Classes</h3>
+              <span class="text-xs bg-slate-100 px-2 py-0.5 rounded-lg font-bold" id="badgeClassesCount">0</span>
+            </div>
+            <div class="flex gap-2 mb-3">
+              <input type="text" id="newBatchNameInput" placeholder="e.g. Class 12 - Advanced" class="flex-1 px-3 py-1.5 text-xs rounded-xl bg-slate-50 border border-slate-200 outline-none focus:ring-2 focus:ring-blue-500">
+              <button onclick="handleAddBatch()" class="px-3 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700">Add</button>
+            </div>
+            <div id="settBatchList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- 2. Manage Faculty -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-black uppercase text-slate-600">Teachers / Faculty</h3>
+              <span class="text-xs bg-slate-100 px-2 py-0.5 rounded-lg font-bold" id="badgeTeachersCount">0</span>
+            </div>
+            <div class="space-y-2 mb-3">
+              <input type="text" id="newTeacherNameInput" placeholder="e.g. Ram Sir" class="w-full px-3 py-1.5 text-xs rounded-xl bg-slate-50 border border-slate-200 outline-none focus:ring-2 focus:ring-blue-500">
+              <div class="flex gap-2">
+                <input type="text" id="newTeacherSubsInput" placeholder="Subjects (comma separated)" class="flex-1 px-3 py-1.5 text-xs rounded-xl bg-slate-50 border border-slate-200 outline-none focus:ring-2 focus:ring-blue-500">
+                <button onclick="handleAddFaculty()" class="px-3 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700">Add</button>
+              </div>
+            </div>
+            <div id="settTeacherList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- 3. Manage Subjects -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-black uppercase text-slate-600">Curriculum Subjects</h3>
+              <span class="text-xs bg-slate-100 px-2 py-0.5 rounded-lg font-bold" id="badgeSubsCount">0</span>
+            </div>
+            <div class="flex gap-2 mb-3">
+              <input type="text" id="newSubInput" placeholder="e.g. JEE Mathematics" class="flex-1 px-3 py-1.5 text-xs rounded-xl bg-slate-50 border border-slate-200 outline-none focus:ring-2 focus:ring-blue-500">
+              <button onclick="handleAddSubject()" class="px-3 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700">Add</button>
+            </div>
+            <div id="settSubjectList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- ============================================================== -->
+  <!-- MODAL 1: EDIT TIME SLOT DETAILS / DELETE -->
+  <!-- ============================================================== -->
+  <div id="modalEditSlot" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-slate-200 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <i data-lucide="clock" class="w-5 h-5 text-blue-600"></i> Edit Time Slot
+        </h3>
+        <button onclick="closeModal('modalEditSlot')" class="text-slate-400 hover:text-slate-600 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleSaveEditedSlot(event)" class="mt-4 space-y-4 text-xs">
+        <input type="hidden" id="editSlotId">
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Start Time</label>
+            <input type="time" id="editSlotStart" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-bold outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">End Time</label>
+            <input type="time" id="editSlotEnd" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-bold outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-600 mb-1">Slot Category</label>
+          <select id="editSlotType" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-bold outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="lecture">Standard Lecture</option>
+            <option value="recess">Recess / Tea / Lunch Break</option>
+            <option value="study">Study / Doubt Session</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-600 mb-1">Recess / Session Label (Optional)</label>
+          <input type="text" id="editSlotLabel" placeholder="e.g. Morning Recess, DPP Session" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
+          <button type="button" onclick="handleDeleteSlotFromModal()" class="px-3.5 py-2 text-rose-600 hover:bg-rose-50 rounded-xl font-bold">
+            Delete Slot
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeModal('modalEditSlot')" class="px-4 py-2 font-bold text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
+            <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ============================================================== -->
+  <!-- MODAL 2: ADD NEW TIME SLOT -->
+  <!-- ============================================================== -->
+  <div id="modalAddSlot" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-slate-200 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-5 h-5 text-blue-600"></i> Add Time Slot
+        </h3>
+        <button onclick="closeModal('modalAddSlot')" class="text-slate-400 hover:text-slate-600 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleCreateNewSlot(event)" class="mt-4 space-y-4 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Start Time</label>
+            <input type="time" id="addSlotStart" value="11:30" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-bold outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">End Time</label>
+            <input type="time" id="addSlotEnd" value="12:30" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-bold outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-600 mb-1">Slot Category</label>
+          <select id="addSlotType" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-bold outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="lecture">Standard Lecture</option>
+            <option value="recess">Recess / Break</option>
+            <option value="study">Study Session</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-600 mb-1">Custom Label (Optional)</label>
+          <input type="text" id="addSlotLabel" placeholder="e.g. Lunch Break or DPP Practice" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="closeModal('modalAddSlot')" class="px-4 py-2 font-bold text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md">+ Add Slot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ============================================================== -->
+  <!-- MODAL 2.5: STORAGE PERMISSION DIALOG -->
+  <!-- ============================================================== -->
+  <div id="modalPermissionPrompt" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 border border-slate-200 shadow-2xl relative text-center">
+      <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 mx-auto flex items-center justify-center mb-3">
+        <i data-lucide="shield-check" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-sm font-extrabold text-slate-900">Device Storage Access</h3>
+      <p class="text-xs text-slate-600 mt-1.5 mb-4">
+        To save the timetable image as a PNG file into your phone's storage (Downloads / Pictures), please allow storage access.
+      </p>
+      <div class="flex items-center justify-center gap-2">
+        <button type="button" onclick="closeModal('modalPermissionPrompt')" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button type="button" onclick="confirmPermissionAndProceed()" class="px-5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md">Allow & Save</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================== -->
+  <!-- MODAL 3: COPY SCHEDULE WIZARD -->
+  <!-- ============================================================== -->
+  <div id="modalCopyDate" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-slate-200 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <i data-lucide="copy" class="w-5 h-5 text-amber-500"></i> Duplicate Day's Schedule
+        </h3>
+        <button onclick="closeModal('modalCopyDate')" class="text-slate-400 hover:text-slate-600 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-xs">
+        <p class="text-slate-500">
+          Duplicate current batch assignments from the source date to another target date.
+        </p>
+
+        <div>
+          <label class="block font-bold text-slate-600 mb-1">Target Batch</label>
+          <input type="text" id="copyClassName" readonly class="w-full px-3 py-2 rounded-xl bg-slate-100 font-bold text-slate-700">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">From Date</label>
+            <input type="date" id="copySourceDate" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-bold outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">To Target Date</label>
+            <input type="date" id="copyTargetDate" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-bold outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100">
+          <button onclick="closeModal('modalCopyDate')" class="px-4 py-2 font-bold text-slate-600 hover:bg-slate-100 rounded-xl">Cancel</button>
+          <button onclick="executeCopySchedule()" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold rounded-xl shadow-md">Copy Timetable</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================== -->
+  <!-- MODAL 4: IMAGE EXPORT PREVIEW -->
+  <!-- ============================================================== -->
+  <div id="modalExportPreview" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-3 sm:p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-4 border border-slate-200 shadow-2xl relative flex flex-col max-h-[95vh]">
+      <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
+            <i data-lucide="image" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight">Timetable Poster Ready</h3>
+            <p class="text-[10px] text-slate-500 font-medium" id="exportPreviewSubtext">Formatted for Smartphone Displays</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modalExportPreview')" class="text-slate-400 hover:text-slate-600 p-1 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Enhanced Mobile Instructions Ribbon -->
+      <div class="mt-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200/80 text-[11px] text-blue-950 space-y-1">
+        <div class="flex items-center gap-1.5 font-bold text-blue-800">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+          <span>Save to Your Phone:</span>
+        </div>
+        <ul class="text-[10px] text-slate-600 space-y-0.5 list-disc list-inside">
+          <li><strong>Option 1:</strong> Tap <strong>Save to Phone</strong> below to download directly.</li>
+          <li><strong>Option 2:</strong> Tap <strong>Share / Send</strong> to open WhatsApp or Gallery.</li>
+          <li><strong>Option 3:</strong> <strong>Touch & hold (long-press)</strong> the picture to choose <em>"Download image"</em>.</li>
+        </ul>
+      </div>
+
+      <!-- Responsive Image Container -->
+      <div class="mt-2 flex-1 overflow-y-auto rounded-2xl border border-slate-200 p-2 bg-slate-900/5 flex flex-col items-center justify-center min-h-[220px]">
+        <img id="exportPreviewImg" src="" alt="SUPER 30 Timetable" class="max-w-full h-auto rounded-xl shadow-lg border border-slate-200 select-auto touch-manipulation cursor-pointer" onclick="notifyLongPressHint()">
+        <span class="mt-1.5 text-[10px] text-slate-400 font-bold uppercase tracking-wider">Touch & hold image to save directly</span>
+      </div>
+
+      <!-- Action Buttons Grid -->
+      <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
+        <div class="grid grid-cols-2 gap-2 w-full">
+          <!-- Button 1: Save / Download -->
+          <button type="button" onclick="mobileSaveOrDownload()" class="w-full py-2.5 px-3 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-1.5 text-xs transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Save to Phone</span>
+          </button>
+
+          <!-- Button 2: Direct Share to WhatsApp with Image File -->
+          <button type="button" onclick="shareImageDirectToWhatsApp()" class="w-full py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-1.5 text-xs transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Share on WhatsApp</span>
+          </button>
+        </div>
+
+        <button type="button" onclick="closeModal('modalExportPreview')" class="w-full sm:w-auto py-2 px-3 text-slate-500 hover:text-slate-800 font-bold text-xs rounded-xl hover:bg-slate-100 transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ============================================================== -->
+  <!-- JAVASCRIPT APPLICATION CORE -->
+  <!-- ============================================================== -->
+  <script>
+    // PWA Service Worker & Manifest Engine Setup
+    let deferredInstallPrompt = null;
+
+    function initPwaCapabilities() {
+      // Setup dynamic web app manifest blob
+      const manifestObj = {
+        name: "SUPER 30 ACADEMY Timetable",
+        short_name: "Super30",
+        description: "Smart Timetable Management WebApp for SUPER 30 ACADEMY, KARAD. Directed & Conceptualized by Ram Sir.",
+        start_url: "./index.html",
+        display: "standalone",
+        background_color: "#1d4ed8",
+        theme_color: "#1d4ed8",
+        icons: [
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231d4ed8'/%3E%3Ctext x='50' y='62' font-family='sans-serif' font-size='40' font-weight='900' fill='%23facc15' text-anchor='middle'%3ES30%3C/text%3E%3C/svg%3E",
+            sizes: "192x192 512x512",
+            type: "image/svg+xml"
+          }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/json" });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      const linkTag = document.createElement("link");
+      linkTag.rel = "manifest";
+      linkTag.href = manifestUrl;
+      document.head.appendChild(linkTag);
+
+      // Register offline service worker if supported
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        const swScript = `
+          self.addEventListener('install', e => self.skipWaiting());
+          self.addEventListener('activate', e => clients.claim());
+          self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
+        `;
+        const swBlob = new Blob([swScript], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(err => {
+          console.warn('SW registration bypassed:', err);
+        });
+      }
+
+      // Listen for browser install prompt event
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const installBtn = document.getElementById('pwaInstallBtn');
+        if (installBtn) installBtn.classList.remove('hidden');
+      });
+    }
+
+    function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(choice => {
+          if (choice.outcome === 'accepted') {
+            showToast('Installing Super 30 WebApp...', 'success');
+            const installBtn = document.getElementById('pwaInstallBtn');
+            if (installBtn) installBtn.classList.add('hidden');
+          }
+          deferredInstallPrompt = null;
+        });
+      } else {
+        showToast('To install: Tap your browser menu (⋮ or Share) and select "Add to Home screen"', 'info');
+      }
+    }
+
+    // Safe Lucide icon renderer helper (prevents ReferenceError if script is still loading)
+    function safeCreateIcons() {
+      if (typeof window.lucide !== 'undefined' && typeof window.lucide.createIcons === 'function') {
+        try {
+          window.lucide.createIcons();
+        } catch (e) {
+          console.warn('Lucide icon render warning:', e);
+        }
+      }
+    }
+
+    // -------------------------------------------------------------
+    // SPLASH SCREEN LOGIC
+    // -------------------------------------------------------------
+    let splashDismissed = false;
+    window.enterAppNow = function() {
+      if (splashDismissed) return;
+      splashDismissed = true;
+      const splash = document.getElementById('welcomeSplash');
+      if (splash) {
+        splash.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
+        setTimeout(() => splash.remove(), 400);
+      }
+    };
+
+    const STORAGE_KEY = 'SUPER30_ACADEMY_KARAD_TIMETABLE_V5';
+
+    const defaultDatabase = {
+      tableStyle: 'modern',
+      theme: 'blue',
+      classes: [
+        {
+          id: 'c1',
+          name: 'Class 11 - JEE Advanced',
+          defaultSlots: [
+            { id: 's1', start: '08:00', end: '09:00', type: 'lecture', label: '' },
+            { id: 's2', start: '09:00', end: '10:00', type: 'lecture', label: '' },
+            { id: 's3', start: '10:00', end: '10:30', type: 'recess', label: 'Recess' },
+            { id: 's4', start: '10:30', end: '11:30', type: 'lecture', label: '' },
+            { id: 's5', start: '11:30', end: '12:30', type: 'study', label: 'Self-Study & DPP Practice' }
+          ]
+        },
+        {
+          id: 'c2',
+          name: 'Class 12 - NEET Champions',
+          defaultSlots: [
+            { id: 's2_1', start: '08:00', end: '09:00', type: 'lecture', label: '' },
+            { id: 's2_2', start: '09:00', end: '10:00', type: 'lecture', label: '' },
+            { id: 's2_3', start: '10:00', end: '10:30', type: 'recess', label: 'Recess' },
+            { id: 's2_4', start: '10:30', end: '11:30', type: 'lecture', label: '' }
+          ]
+        },
+        {
+          id: 'c3',
+          name: 'Class 12 - MHT-CET Rankers',
+          defaultSlots: [
+            { id: 's3_1', start: '08:00', end: '09:15', type: 'lecture', label: '' },
+            { id: 's3_2', start: '09:15', end: '10:30', type: 'lecture', label: '' },
+            { id: 's3_3', start: '10:30', end: '11:00', type: 'recess', label: 'Recess' }
+          ]
+        }
+      ],
+      teachers: [
+        { id: 't1', name: 'Ram Sir', subjects: 'Advanced Mathematics, JEE Calculus' },
+        { id: 't2', name: 'Datta Sir', subjects: 'Physics Mechanics, Modern Physics' },
+        { id: 't3', name: 'Dr. Patil', subjects: 'Organic Chemistry, Inorganic Chemistry' },
+        { id: 't4', name: 'Prof. Kulkarni', subjects: 'Botany, Zoology' },
+        { id: 't5', name: 'Salunkhe Sir', subjects: 'Physical Chemistry' }
+      ],
+      subjects: [
+        { id: 'sub1', name: 'Advanced Mathematics' },
+        { id: 'sub2', name: 'Physics Mechanics' },
+        { id: 'sub3', name: 'Organic Chemistry' },
+        { id: 'sub4', name: 'Inorganic Chemistry' },
+        { id: 'sub5', name: 'Botany' },
+        { id: 'sub6', name: 'Zoology' },
+        { id: 'sub7', name: 'Physical Chemistry' }
+      ],
+      dateSchedules: {}
+    };
+
+    let db = {};
+    let activeDate = getTodayString();
+    let activeClassId = 'c1';
+    let activeTeacherId = 't1';
+    let currentViewMode = 'class'; // 'class' or 'teacher' in View & Export PNG
+    let currentTab = 'edit-timetable';
+
+    /* -------------------------------------------------------------
+       DATABASE INIT & PERSISTENCE
+       ------------------------------------------------------------- */
+    function loadDatabase() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          db = JSON.parse(stored);
+        } else {
+          db = JSON.parse(JSON.stringify(defaultDatabase));
+          seedInitialAssignments(db);
+          saveDatabase();
+        }
+      } catch (e) {
+        db = JSON.parse(JSON.stringify(defaultDatabase));
+        seedInitialAssignments(db);
+        saveDatabase();
+      }
+
+      if (!db.dateSchedules) db.dateSchedules = {};
+
+      db.classes.forEach(c => {
+        if (!c.defaultSlots) {
+          c.defaultSlots = c.slots || c.masterSlots || [];
+        }
+      });
+    }
+
+    function saveDatabase() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (e) {
+        console.error('Storage save failed', e);
+      }
+    }
+
+    function getOrCreateDailySchedule(date, classId) {
+      if (!db.dateSchedules[date]) {
+        db.dateSchedules[date] = {};
+      }
+      if (!db.dateSchedules[date][classId]) {
+        const cls = db.classes.find(c => c.id === classId);
+        const templateSlots = (cls && cls.defaultSlots && cls.defaultSlots.length > 0)
+          ? cls.defaultSlots
+          : [];
+
+        db.dateSchedules[date][classId] = {
+          slots: JSON.parse(JSON.stringify(templateSlots)),
+          assignments: {}
+        };
+      }
+      return db.dateSchedules[date][classId];
+    }
+
+    function seedInitialAssignments(data) {
+      const today = getTodayString();
+      if (!data.dateSchedules) data.dateSchedules = {};
+      if (!data.dateSchedules[today]) data.dateSchedules[today] = {};
+
+      const c1 = data.classes.find(c => c.id === 'c1');
+      if (c1) {
+        data.dateSchedules[today]['c1'] = {
+          slots: JSON.parse(JSON.stringify(c1.defaultSlots)),
+          assignments: {
+            's1': { teacherId: 't1', subject: 'Advanced Mathematics' },
+            's2': { teacherId: 't2', subject: 'Physics Mechanics' },
+            's4': { teacherId: 't3', subject: 'Organic Chemistry' }
+          }
+        };
+      }
+    }
+
+    /* -------------------------------------------------------------
+       DATE & TIME UTILITIES
+       ------------------------------------------------------------- */
+    function getTodayString() {
+      const d = new Date();
+      return formatDateToYMD(d);
+    }
+
+    function getTomorrowString() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      return formatDateToYMD(d);
+    }
+
+    function formatDateToYMD(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatTime24to12(time24) {
+      if (!time24) return '';
+      const [hStr, mStr] = time24.split(':');
+      let h = parseInt(hStr, 10);
+      const m = mStr || '00';
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${String(h).padStart(2, '0')}:${m} ${ampm}`;
+    }
+
+    function formatSlotRange(start, end) {
+      return `${formatTime24to12(start)} – ${formatTime24to12(end)}`;
+    }
+
+    function timeToMinutes(t) {
+      if (!t) return 0;
+      const [h, m] = t.split(':').map(Number);
+      return (h * 60) + (m || 0);
+    }
+
+    function getPrettyDate(ymd) {
+      if (!ymd) return '';
+      const [y, m, d] = ymd.split('-');
+      const dateObj = new Date(y, m - 1, d);
+      return dateObj.toLocaleDateString('en-IN', {
+        weekday: 'short',
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+    }
+
+    function setTodayDate() {
+      syncDate(getTodayString());
+    }
+
+    function setTomorrowDate() {
+      syncDate(getTomorrowString());
+    }
+
+    function syncDate(newDate) {
+      activeDate = newDate;
+      const editDateInput = document.getElementById('activeDateInput');
+      const viewDateInput = document.getElementById('viewDateInput');
+      if (editDateInput) editDateInput.value = newDate;
+      if (viewDateInput) viewDateInput.value = newDate;
+
+      renderEditTimetable();
+      renderExportView();
+      showToast(`Schedule loaded for ${getPrettyDate(newDate)}`, 'info');
+    }
+
+    /* -------------------------------------------------------------
+       TEACHER CONFLICT DETECTION & HELPER
+       ------------------------------------------------------------- */
+    function checkTeacherConflict(teacherId, targetSlot, currentClassId) {
+      if (!teacherId) return { available: true };
+      const startMin = timeToMinutes(targetSlot.start);
+      const endMin = timeToMinutes(targetSlot.end);
+
+      const daySchedule = db.dateSchedules[activeDate] || {};
+
+      for (const cls of db.classes) {
+        if (cls.id === currentClassId) continue;
+        const clsDay = daySchedule[cls.id];
+        if (!clsDay) continue;
+
+        const slots = clsDay.slots || [];
+        const assigns = clsDay.assignments || {};
+
+        for (const s of slots) {
+          if (s.type === 'lecture') {
+            const assign = assigns[s.id];
+            if (assign && assign.teacherId === teacherId) {
+              const otherStart = timeToMinutes(s.start);
+              const otherEnd = timeToMinutes(s.end);
+              if (startMin < otherEnd && endMin > otherStart) {
+                return {
+                  available: false,
+                  conflictBatch: cls.name,
+                  conflictTime: formatSlotRange(s.start, s.end)
+                };
+              }
+            }
+          }
+        }
+      }
+      return { available: true };
+    }
+
+    function getTeacherAssignedSubjects(teacherId) {
+      const t = db.teachers.find(item => item.id === teacherId);
+      if (!t || !t.subjects) return [];
+      return t.subjects.split(',').map(s => s.trim()).filter(Boolean);
+    }
+
+    /* -------------------------------------------------------------
+       TAB 1: EDIT TIMETABLE (DEDICATED EDITOR ONLY)
+       ------------------------------------------------------------- */
+    function renderEditTimetable() {
+      const cls = db.classes.find(c => c.id === activeClassId);
+      const className = cls ? cls.name : 'Selected Batch';
+
+      const headerBatch = document.getElementById('editHeaderBatchName');
+      const headerDate = document.getElementById('editHeaderDateDisplay');
+      if (headerBatch) headerBatch.innerText = `Edit: ${className}`;
+      if (headerDate) headerDate.innerText = `Date: ${getPrettyDate(activeDate)}`;
+
+      const tbody = document.getElementById('editTableBody');
+      const emptyNotice = document.getElementById('editEmptyNotice');
+
+      const dailyData = getOrCreateDailySchedule(activeDate, activeClassId);
+      const slots = dailyData.slots || [];
+
+      if (slots.length === 0) {
+        if (tbody) tbody.innerHTML = '';
+        if (emptyNotice) emptyNotice.classList.remove('hidden');
+        return;
+      }
+      if (emptyNotice) emptyNotice.classList.add('hidden');
+
+      const sortedSlots = [...slots].sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+      const assigns = dailyData.assignments || {};
+
+      tbody.innerHTML = sortedSlots.map(slot => {
+        const timeStr = formatSlotRange(slot.start, slot.end);
+
+        // CASE 1: RECESS / BREAK
+        if (slot.type === 'recess') {
+          return `
+            <tr class="bg-amber-50/70 border-y border-amber-200 text-amber-900">
+              <td class="py-2.5 px-3 font-bold whitespace-nowrap text-xs">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="coffee" class="w-3.5 h-3.5 text-amber-600"></i>
+                  <span>${timeStr}</span>
+                </div>
+              </td>
+              <td class="py-2.5 px-3">
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-amber-200 text-amber-900">
+                  RECESS
+                </span>
+              </td>
+              <td colspan="2" class="py-2.5 px-3 font-bold italic text-slate-700 text-xs">
+                ${slot.label || 'Recess'}
+              </td>
+              <td class="py-2.5 px-3 text-right no-print">
+                <div class="inline-flex items-center gap-1">
+                  <button onclick="openEditSlotModal('${slot.id}')" class="px-2 py-1 text-[11px] font-bold text-blue-700 hover:bg-white rounded-lg border border-slate-200">
+                    <i data-lucide="edit-2" class="w-3 h-3 inline"></i> Edit
+                  </button>
+                  <button onclick="deleteSlotFromActiveDate('${slot.id}')" class="px-2 py-1 text-[11px] font-bold text-rose-600 hover:bg-rose-50 rounded-lg border border-rose-200" title="Delete slot">
+                    <i data-lucide="trash-2" class="w-3 h-3 inline"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }
+
+        // CASE 2: STUDY SESSION (NO TEACHER - HIGHLIGHTED)
+        if (slot.type === 'study') {
+          return `
+            <tr class="bg-purple-50/80 border-y border-purple-200 text-purple-950">
+              <td class="py-2.5 px-3 font-bold whitespace-nowrap text-xs">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="book-open" class="w-3.5 h-3.5 text-purple-600"></i>
+                  <span>${timeStr}</span>
+                </div>
+              </td>
+              <td class="py-2.5 px-3">
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-purple-200 text-purple-900 border border-purple-300">
+                  STUDY SESSION
+                </span>
+              </td>
+              <td colspan="2" class="py-2.5 px-3 font-bold text-purple-900 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[10px] font-extrabold uppercase">Self-Study</span>
+                  <span>${slot.label || 'Self-Study & Problem Solving Session'}</span>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 text-right no-print">
+                <div class="inline-flex items-center gap-1">
+                  <button onclick="openEditSlotModal('${slot.id}')" class="px-2 py-1 text-[11px] font-bold text-purple-700 hover:bg-white rounded-lg border border-purple-200">
+                    <i data-lucide="edit-2" class="w-3 h-3 inline"></i> Edit
+                  </button>
+                  <button onclick="deleteSlotFromActiveDate('${slot.id}')" class="px-2 py-1 text-[11px] font-bold text-rose-600 hover:bg-rose-50 rounded-lg border border-rose-200">
+                    <i data-lucide="trash-2" class="w-3 h-3 inline"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }
+
+        // CASE 3: STANDARD LECTURE
+        const currentAssign = assigns[slot.id] || {};
+        const selTeacherId = currentAssign.teacherId || '';
+        const selSubject = currentAssign.subject || '';
+
+        const conflict = checkTeacherConflict(selTeacherId, slot, activeClassId);
+
+        const teacherOpts = [
+          `<option value="">-- Empty (Unassigned) --</option>`
+        ];
+        db.teachers.forEach(t => {
+          const tStatus = checkTeacherConflict(t.id, slot, activeClassId);
+          const isSelected = t.id === selTeacherId;
+          if (tStatus.available) {
+            teacherOpts.push(`<option value="${t.id}" ${isSelected ? 'selected' : ''}>🟢 ${t.name}</option>`);
+          } else {
+            teacherOpts.push(`<option value="${t.id}" ${isSelected ? 'selected' : ''}>🔴 ${t.name} (Busy: ${tStatus.conflictBatch})</option>`);
+          }
+        });
+
+        let subjectOpts = '';
+        if (!selTeacherId) {
+          subjectOpts = `<option value="">-- Choose Teacher First --</option>`;
+        } else {
+          const mappedSubs = getTeacherAssignedSubjects(selTeacherId);
+          if (mappedSubs.length === 0) {
+            subjectOpts = `<option value="">-- No specific subject --</option>`;
+          } else {
+            subjectOpts = `<option value="">-- Select Subject --</option>` + mappedSubs.map(s => `
+              <option value="${s}" ${s === selSubject ? 'selected' : ''}>${s}</option>
+            `).join('');
+          }
+        }
+
+        return `
+          <tr class="hover:bg-slate-50 transition ${!conflict.available ? 'bg-rose-50/60' : ''}">
+            <td class="py-2.5 px-2.5 font-bold whitespace-nowrap text-slate-900 text-xs">
+              <div class="flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-blue-600 flex-shrink-0"></i>
+                <span class="text-[11px] sm:text-xs">${timeStr}</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-2">
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-blue-100 text-blue-800 uppercase">
+                LEC
+              </span>
+            </td>
+            <td class="py-2.5 px-2 max-w-[120px] sm:max-w-xs">
+              <select onchange="updateClassSlotTeacher('${slot.id}', this.value)" class="w-full px-2 py-1 text-xs font-bold rounded-lg border ${!conflict.available ? 'border-rose-400 bg-rose-50 text-rose-800' : selTeacherId ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-slate-200 bg-slate-50'} outline-none focus:ring-1 focus:ring-blue-500 mobile-select">
+                ${teacherOpts.join('')}
+              </select>
+            </td>
+            <td class="py-2.5 px-2 max-w-[110px] sm:max-w-xs">
+              <select onchange="updateClassSlotSubject('${slot.id}', this.value)" ${!selTeacherId ? 'disabled' : ''} class="w-full px-2 py-1 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-40 mobile-select">
+                ${subjectOpts}
+              </select>
+            </td>
+            <td class="py-2.5 px-2 text-right no-print whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button onclick="clearSlotEntry('${slot.id}')" class="p-1 text-[10px] font-bold text-slate-500 hover:text-slate-800 rounded bg-slate-100 border border-slate-200" title="Empty row selection">
+                  Clear
+                </button>
+                <button onclick="openEditSlotModal('${slot.id}')" class="p-1 text-[10px] font-bold text-blue-700 hover:bg-blue-50 rounded bg-blue-50/60 border border-blue-200" title="Edit slot">
+                  <i data-lucide="edit-2" class="w-3 h-3 inline"></i>
+                </button>
+                <button onclick="deleteSlotFromActiveDate('${slot.id}')" class="p-1 text-[10px] font-bold text-rose-600 hover:bg-rose-50 rounded bg-rose-50/60 border border-rose-200" title="Delete row">
+                  <i data-lucide="trash-2" class="w-3 h-3 inline"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      safeCreateIcons();
+    }
+
+    /* -------------------------------------------------------------
+       TAB 2: VIEW & EXPORT PNG (SEPARATE VIEW MODE: CLASS VS TEACHER)
+       ------------------------------------------------------------- */
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      const classBtn = document.getElementById('viewFilterClassBtn');
+      const teacherBtn = document.getElementById('viewFilterTeacherBtn');
+      const classPicker = document.getElementById('viewClassPickerWrapper');
+      const teacherPicker = document.getElementById('viewTeacherPickerWrapper');
+
+      if (mode === 'class') {
+        if (classBtn) classBtn.className = "px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 bg-white text-blue-700 shadow-sm";
+        if (teacherBtn) teacherBtn.className = "px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1 text-slate-600 hover:text-slate-900";
+        if (classPicker) classPicker.classList.remove('hidden');
+        if (teacherPicker) teacherPicker.classList.add('hidden');
+      } else {
+        if (teacherBtn) teacherBtn.className = "px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 bg-white text-blue-700 shadow-sm";
+        if (classBtn) classBtn.className = "px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1 text-slate-600 hover:text-slate-900";
+        if (teacherPicker) teacherPicker.classList.remove('hidden');
+        if (classPicker) classPicker.classList.add('hidden');
+      }
+
+      renderExportView();
+    }
+
+    function renderExportView() {
+      const badge = document.getElementById('viewDisplayBadge');
+      const subtext = document.getElementById('viewDisplaySubtext');
+      const thCol2 = document.getElementById('viewTableCol2');
+      const thCol3 = document.getElementById('viewTableCol3');
+      const tbody = document.getElementById('viewTableBody');
+
+      if (subtext) subtext.innerText = `Date: ${getPrettyDate(activeDate)}`;
+
+      if (currentViewMode === 'class') {
+        const cls = db.classes.find(c => c.id === activeClassId);
+        const className = cls ? cls.name : 'Selected Batch';
+        if (badge) badge.innerText = `Batch: ${className}`;
+        if (thCol2) thCol2.innerText = 'Teacher';
+        if (thCol3) thCol3.innerText = 'Subject';
+
+        const dailyData = getOrCreateDailySchedule(activeDate, activeClassId);
+        const slots = dailyData.slots || [];
+        const sortedSlots = [...slots].sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+        const assigns = dailyData.assignments || {};
+
+        tbody.innerHTML = sortedSlots.map(slot => {
+          const timeStr = formatSlotRange(slot.start, slot.end);
+
+          if (slot.type === 'recess') {
+            return `
+              <tr class="bg-amber-50/80 font-bold text-amber-900 border-y border-amber-200">
+                <td class="py-2.5 px-3 whitespace-nowrap"><i data-lucide="coffee" class="w-3.5 h-3.5 inline text-amber-600 mr-1"></i>${timeStr}</td>
+                <td colspan="2" class="py-2.5 px-3 italic text-amber-900">
+                  <span class="px-2 py-0.5 rounded-full text-[9px] uppercase bg-amber-200 text-amber-900 font-black mr-1.5">RECESS</span>
+                  ${slot.label || 'Recess'}
+                </td>
+              </tr>
+            `;
+          }
+
+          if (slot.type === 'study') {
+            return `
+              <tr class="bg-purple-50/80 text-purple-950 font-bold border-y border-purple-200">
+                <td class="py-2.5 px-3 whitespace-nowrap"><i data-lucide="book-open" class="w-3.5 h-3.5 inline text-purple-600 mr-1"></i>${timeStr}</td>
+                <td colspan="2" class="py-2.5 px-3 text-purple-900">
+                  <span class="px-2 py-0.5 rounded-full text-[9px] uppercase bg-purple-200 text-purple-900 font-black mr-1.5">STUDY SESSION</span>
+                  ${slot.label || 'Self-Study & Problem Solving Session'}
+                </td>
+              </tr>
+            `;
+          }
+
+          const assign = assigns[slot.id] || {};
+          const t = db.teachers.find(item => item.id === assign.teacherId)?.name || '<span class="text-slate-400 italic font-normal">TBA</span>';
+          const sub = assign.subject || '<span class="text-slate-400 italic font-normal">TBA</span>';
+
+          return `
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">${timeStr}</td>
+              <td class="py-2.5 px-3 font-bold text-slate-800">${t}</td>
+              <td class="py-2.5 px-3 font-semibold text-blue-700">${sub}</td>
+            </tr>
+          `;
+        }).join('');
+
+      } else {
+        // Teacher-wise
+        const teacher = db.teachers.find(t => t.id === activeTeacherId);
+        const teacherName = teacher ? teacher.name : 'Selected Faculty';
+        if (badge) badge.innerText = `Faculty: ${teacherName}`;
+        if (thCol2) thCol2.innerText = 'Batch / Class';
+        if (thCol3) thCol3.innerText = 'Subject';
+
+        const teacherSlots = [];
+        const daySchedule = db.dateSchedules[activeDate] || {};
+
+        db.classes.forEach(cls => {
+          const clsDay = daySchedule[cls.id];
+          if (!clsDay) return;
+          const slots = clsDay.slots || [];
+          const assigns = clsDay.assignments || {};
+
+          slots.forEach(slot => {
+            const assign = assigns[slot.id];
+            if (assign && assign.teacherId === activeTeacherId) {
+              teacherSlots.push({
+                slot,
+                batchName: cls.name,
+                subject: assign.subject || 'General Session'
+              });
+            }
+          });
+        });
+
+        teacherSlots.sort((a, b) => timeToMinutes(a.slot.start) - timeToMinutes(b.slot.start));
+
+        if (teacherSlots.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="3" class="py-8 text-center text-slate-400 italic">No lectures assigned to ${teacherName} on ${getPrettyDate(activeDate)}</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = teacherSlots.map(item => `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">${formatSlotRange(item.slot.start, item.slot.end)}</td>
+            <td class="py-2.5 px-3 font-bold text-blue-700">${item.batchName}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${item.subject}</td>
+          </tr>
+        `).join('');
+      }
+
+      safeCreateIcons();
+    }
+
+    /* -------------------------------------------------------------
+       SLOT MUTATIONS
+       ------------------------------------------------------------- */
+    function updateClassSlotTeacher(slotId, newTeacherId) {
+      const dailyData = getOrCreateDailySchedule(activeDate, activeClassId);
+      if (!dailyData.assignments[slotId]) dailyData.assignments[slotId] = {};
+
+      dailyData.assignments[slotId].teacherId = newTeacherId;
+      const subs = getTeacherAssignedSubjects(newTeacherId);
+      dailyData.assignments[slotId].subject = subs.length > 0 ? subs[0] : '';
+
+      saveDatabase();
+      renderEditTimetable();
+      renderExportView();
+    }
+
+    function updateClassSlotSubject(slotId, newSubject) {
+      const dailyData = getOrCreateDailySchedule(activeDate, activeClassId);
+      if (!dailyData.assignments[slotId]) dailyData.assignments[slotId] = {};
+
+      dailyData.assignments[slotId].subject = newSubject;
+      saveDatabase();
+      renderEditTimetable();
+      renderExportView();
+    }
+
+    function clearSlotEntry(slotId) {
+      const dailyData = getOrCreateDailySchedule(activeDate, activeClassId);
+      if (dailyData.assignments && dailyData.assignments[slotId]) {
+        delete dailyData.assignments[slotId];
+        saveDatabase();
+        renderEditTimetable();
+        renderExportView();
+        showToast('Row entry emptied for this date', 'info');
+      }
+    }
+
+    function clearAllRowsForCurrentDay() {
+      const cls = db.classes.find(c => c.id === activeClassId);
+      const name = cls ? cls.name : 'this batch';
+      const dailyData = getOrCreateDailySchedule(activeDate, activeClassId);
+      dailyData.assignments = {};
+      saveDatabase();
+      renderEditTimetable();
+      renderExportView();
+      showToast(`Emptied all rows for ${name} on ${getPrettyDate(activeDate)}`, 'info');
+    }
+
+    function deleteSlotFromActiveDate(slotId) {
+      const dailyData = getOrCreateDailySchedule(activeDate, activeClassId);
+      dailyData.slots = (dailyData.slots || []).filter(s => s.id !== slotId);
+      if (dailyData.assignments && dailyData.assignments[slotId]) {
+        delete dailyData.assignments[slotId];
+      }
+      saveDatabase();
+      renderEditTimetable();
+      renderExportView();
+      showToast(`Slot deleted for ${getPrettyDate(activeDate)} only`, 'info');
+    }
+
+    /* -------------------------------------------------------------
+       EDIT & ADD SLOT MODALS
+       ------------------------------------------------------------- */
+    function openEditSlotModal(slotId) {
+      const dailyData = getOrCreateDailySchedule(activeDate, activeClassId);
+      const slot = (dailyData.slots || []).find(s => s.id === slotId);
+      if (!slot) return;
+
+      document.getElementById('editSlotId').value = slot.id;
+      document.getElementById('editSlotStart').value = slot.start;
+      document.getElementById('editSlotEnd').value = slot.end;
+      document.getElementById('editSlotType').value = slot.type;
+      document.getElementById('editSlotLabel').value = slot.label || '';
+
+      openModal('modalEditSlot');
+    }
+
+    function handleSaveEditedSlot(e) {
+      e.preventDefault();
+      const slotId = document.getElementById('editSlotId').value;
+      const start = document.getElementById('editSlotStart').value;
+      const end = document.getElementById('editSlotEnd').value;
+      const type = document.getElementById('editSlotType').value;
+      const label = document.getElementById('editSlotLabel').value.trim();
+
+      if (timeToMinutes(end) <= timeToMinutes(start)) {
+        showToast('End time must be later than start time', 'error');
+        return;
+      }
+
+      const dailyData = getOrCreateDailySchedule(activeDate, activeClassId);
+      const slot = (dailyData.slots || []).find(s => s.id === slotId);
+      if (!slot) return;
+
+      slot.start = start;
+      slot.end = end;
+      slot.type = type;
+      slot.label = label;
+
+      saveDatabase();
+      closeModal('modalEditSlot');
+      renderEditTimetable();
+      renderExportView();
+      showToast(`Slot updated for ${getPrettyDate(activeDate)}!`, 'success');
+    }
+
+    function handleDeleteSlotFromModal() {
+      const slotId = document.getElementById('editSlotId').value;
+      deleteSlotFromActiveDate(slotId);
+      closeModal('modalEditSlot');
+    }
+
+    function openAddNewSlotModal() {
+      document.getElementById('addSlotStart').value = '11:30';
+      document.getElementById('addSlotEnd').value = '12:30';
+      document.getElementById('addSlotType').value = 'lecture';
+      document.getElementById('addSlotLabel').value = '';
+      openModal('modalAddSlot');
+    }
+
+    function handleCreateNewSlot(e) {
+      e.preventDefault();
+      const start = document.getElementById('addSlotStart').value;
+      const end = document.getElementById('addSlotEnd').value;
+      const type = document.getElementById('addSlotType').value;
+      const label = document.getElementById('addSlotLabel').value.trim();
+
+      if (timeToMinutes(end) <= timeToMinutes(start)) {
+        showToast('End time must be after start time', 'error');
+        return;
+      }
+
+      const dailyData = getOrCreateDailySchedule(activeDate, activeClassId);
+      const newSlot = {
+        id: 'slot_' + Date.now(),
+        start,
+        end,
+        type,
+        label: label || (type === 'recess' ? 'Recess' : (type === 'study' ? 'Self-Study Session' : ''))
+      };
+
+      if (!dailyData.slots) dailyData.slots = [];
+      dailyData.slots.push(newSlot);
+      saveDatabase();
+
+      closeModal('modalAddSlot');
+      renderEditTimetable();
+      renderExportView();
+      showToast(`Slot added for ${getPrettyDate(activeDate)}!`, 'success');
+    }
+
+    /* -------------------------------------------------------------
+       COPY SCHEDULE
+       ------------------------------------------------------------- */
+    function openCopyDateModal() {
+      const cls = db.classes.find(c => c.id === activeClassId);
+      document.getElementById('copyClassName').value = cls ? cls.name : '';
+      document.getElementById('copySourceDate').value = activeDate;
+      document.getElementById('copyTargetDate').value = getTomorrowString();
+      openModal('modalCopyDate');
+    }
+
+    function executeCopySchedule() {
+      const srcDate = document.getElementById('copySourceDate').value;
+      const tgtDate = document.getElementById('copyTargetDate').value;
+
+      if (!srcDate || !tgtDate) {
+        showToast('Specify both source and target dates', 'error');
+        return;
+      }
+      if (srcDate === tgtDate) {
+        showToast('Source and target dates must be different', 'error');
+        return;
+      }
+
+      const srcData = getOrCreateDailySchedule(srcDate, activeClassId);
+      if (!srcData || !srcData.slots || srcData.slots.length === 0) {
+        showToast('No schedule found on source date to copy', 'error');
+        return;
+      }
+
+      if (!db.dateSchedules[tgtDate]) db.dateSchedules[tgtDate] = {};
+      db.dateSchedules[tgtDate][activeClassId] = {
+        slots: JSON.parse(JSON.stringify(srcData.slots)),
+        assignments: JSON.parse(JSON.stringify(srcData.assignments || {}))
+      };
+
+      saveDatabase();
+      closeModal('modalCopyDate');
+      syncDate(tgtDate);
+      showToast(`Schedule duplicated to ${getPrettyDate(tgtDate)}!`, 'success');
+    }
+
+    /* -------------------------------------------------------------
+       PNG EXPORT (HIGH-DPI SMARTPHONE 2D CANVAS)
+       ------------------------------------------------------------- */
+    let lastExportBlob = null;
+    let lastExportDataUrl = '';
+    let lastExportFilename = 'SUPER30_Timetable.png';
+
+    function getPaletteBannerColors() {
+      const p = db.tableStyle || 'modern';
+      switch (p) {
+        case 'aurora': return { g1: '#097969', g2: '#0ea5e9', text: '#ffffff', accent: '#a7f3d0' };
+        case 'sunset': return { g1: '#f43f5e', g2: '#f97316', text: '#ffffff', accent: '#fef08a' };
+        case 'cyberpunk': return { g1: '#9333ea', g2: '#0284c7', text: '#ffffff', accent: '#67e8f9' };
+        case 'emerald-glow': return { g1: '#064e3b', g2: '#059669', text: '#ffffff', accent: '#6ee7b7' };
+        case 'cosmic': return { g1: '#1e1b4b', g2: '#581c87', text: '#fde047', accent: '#f59e0b' };
+        case 'gold': return { g1: '#0f172a', g2: '#1e293b', text: '#facc15', accent: '#fbbf24' };
+        case 'clean': return { g1: '#f1f5f9', g2: '#e2e8f0', text: '#0f172a', accent: '#2563eb' };
+        default: return { g1: '#1d4ed8', g2: '#0f172a', text: '#ffffff', accent: '#fcd34d' };
+      }
+    }
+
+    function renderHighResTimetableCanvas() {
+      const cls = db.classes.find(c => c.id === activeClassId);
+      const isClassMode = currentViewMode === 'class';
+      const titleEntity = isClassMode ? (cls ? cls.name : 'Batch') : (db.teachers.find(t => t.id === activeTeacherId)?.name || 'Faculty');
+      const subLabel = isClassMode ? 'BATCH TIMETABLE' : 'FACULTY CONSOLIDATED TIMETABLE';
+
+      const rows = [];
+      const daySchedule = db.dateSchedules[activeDate] || {};
+
+      if (isClassMode) {
+        const dailyData = getOrCreateDailySchedule(activeDate, activeClassId);
+        const slots = [...(dailyData.slots || [])].sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+        const assigns = dailyData.assignments || {};
+
+        slots.forEach(slot => {
+          const time = formatSlotRange(slot.start, slot.end);
+          if (slot.type === 'recess') {
+            rows.push({ time, type: 'recess', label: slot.label || 'Recess' });
+          } else if (slot.type === 'study') {
+            rows.push({ time, type: 'study', label: slot.label || 'Self-Study & Problem Solving Session' });
+          } else {
+            const assign = assigns[slot.id] || {};
+            const t = db.teachers.find(item => item.id === assign.teacherId)?.name || 'TBA';
+            const sub = assign.subject || 'TBA';
+            rows.push({ time, type: 'lecture', col2: t, col3: sub });
+          }
+        });
+      } else {
+        const teacher = db.teachers.find(t => t.id === activeTeacherId);
+        const tSlots = [];
+        db.classes.forEach(c => {
+          const clsDay = daySchedule[c.id];
+          if (!clsDay) return;
+          (clsDay.slots || []).forEach(slot => {
+            const assign = (clsDay.assignments || {})[slot.id];
+            if (assign && assign.teacherId === activeTeacherId) {
+              tSlots.push({ slot, batchName: c.name, subject: assign.subject || 'General Session' });
+            }
+          });
+        });
+        tSlots.sort((a, b) => timeToMinutes(a.slot.start) - timeToMinutes(b.slot.start));
+        tSlots.forEach(item => {
+          rows.push({ time: formatSlotRange(item.slot.start, item.slot.end), type: 'lecture', col2: item.batchName, col3: item.subject });
+        });
+      }
+
+      const scale = 2;
+      const width = 540;
+      const headerHeight = 175;
+      const rowHeight = 52;
+      const footerHeight = 85;
+      const emptyHeight = rows.length === 0 ? 90 : 0;
+      const totalHeight = headerHeight + (rows.length * rowHeight) + emptyHeight + footerHeight;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width * scale;
+      canvas.height = totalHeight * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, totalHeight);
+
+      const palette = getPaletteBannerColors();
+      const grad = ctx.createLinearGradient(0, 0, width, headerHeight);
+      grad.addColorStop(0, palette.g1);
+      grad.addColorStop(1, palette.g2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, 115);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(16, 16, 52, 52, 14);
+      ctx.fill();
+
+      ctx.fillStyle = '#1d4ed8';
+      ctx.font = '900 22px Outfit, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('S30', 42, 42);
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = palette.text;
+      ctx.font = '900 17px Outfit, sans-serif';
+      ctx.fillText('SUPER 30 ACADEMY', 78, 38);
+
+      ctx.fillStyle = palette.accent;
+      ctx.font = '800 11px Outfit, sans-serif';
+      ctx.fillText('KARAD • JEE • NEET • MHT-CET', 78, 56);
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '600 10.5px Plus Jakarta Sans, sans-serif';
+      ctx.fillText('Smart Timetable Portal • Created by Ram Sir', 78, 72);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 115, width, 55);
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, 170);
+      ctx.lineTo(width, 170);
+      ctx.stroke();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 13px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(`${subLabel}: ${titleEntity}`, 16, 138);
+
+      ctx.fillStyle = '#2563eb';
+      ctx.font = '700 11.5px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(`Date: ${getPrettyDate(activeDate)}`, 16, 156);
+
+      const tableHeadY = 170;
+      ctx.fillStyle = palette.g1;
+      ctx.fillRect(10, tableHeadY + 5, width - 20, 28);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 10.5px Plus Jakarta Sans, sans-serif';
+      ctx.fillText('TIME SLOT', 22, tableHeadY + 23);
+      ctx.fillText(isClassMode ? 'TEACHER' : 'BATCH / CLASS', 190, tableHeadY + 23);
+      ctx.fillText('SUBJECT', 360, tableHeadY + 23);
+
+      let currentY = tableHeadY + 34;
+
+      if (rows.length === 0) {
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'italic 12px Plus Jakarta Sans, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('No sessions scheduled for this date.', width / 2, currentY + 40);
+        ctx.textAlign = 'left';
+        currentY += emptyHeight;
+      } else {
+        rows.forEach((row, i) => {
+          if (row.type === 'recess') {
+            ctx.fillStyle = '#fef3c7';
+          } else if (row.type === 'study') {
+            ctx.fillStyle = '#f3e8ff';
+          } else {
+            ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#f8fafc';
+          }
+          ctx.fillRect(10, currentY, width - 20, rowHeight - 2);
+
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(10, currentY + rowHeight - 2);
+          ctx.lineTo(width - 10, currentY + rowHeight - 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 11px Plus Jakarta Sans, sans-serif';
+          ctx.fillText(row.time, 18, currentY + 30);
+
+          if (row.type === 'recess') {
+            ctx.fillStyle = '#d97706';
+            ctx.beginPath();
+            ctx.roundRect(190, currentY + 16, 56, 19, 6);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 9.5px Plus Jakarta Sans, sans-serif';
+            ctx.fillText('RECESS', 198, currentY + 29);
+
+            ctx.fillStyle = '#92400e';
+            ctx.font = 'italic 700 11.5px Plus Jakarta Sans, sans-serif';
+            ctx.fillText(row.label || 'Recess', 255, currentY + 30);
+          } else if (row.type === 'study') {
+            ctx.fillStyle = '#7e22ce';
+            ctx.beginPath();
+            ctx.roundRect(190, currentY + 16, 92, 19, 6);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 9px Plus Jakarta Sans, sans-serif';
+            ctx.fillText('STUDY SESSION', 196, currentY + 29);
+
+            ctx.fillStyle = '#581c87';
+            ctx.font = '700 11px Plus Jakarta Sans, sans-serif';
+            ctx.fillText(row.label || 'Self-Study & Problem Solving', 290, currentY + 30);
+          } else {
+            ctx.fillStyle = '#1e293b';
+            ctx.font = '800 11.5px Plus Jakarta Sans, sans-serif';
+            ctx.fillText(row.col2, 190, currentY + 30);
+
+            ctx.fillStyle = '#2563eb';
+            ctx.font = '700 11.5px Plus Jakarta Sans, sans-serif';
+            ctx.fillText(row.col3, 360, currentY + 30);
+          }
+
+          currentY += rowHeight;
+        });
+      }
+
+      const footerY = currentY + 12;
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(16, footerY);
+      ctx.lineTo(width - 16, footerY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 10px Plus Jakarta Sans, sans-serif';
+      ctx.fillText('SUPER 30 ACADEMY, KARAD • JEE | NEET | MHT-CET', 16, footerY + 22);
+
+      ctx.fillStyle = '#1d4ed8';
+      ctx.font = '800 10.5px Plus Jakarta Sans, sans-serif';
+      ctx.fillText('Official Timetable • Created by Ram Sir', 16, footerY + 38);
+
+      return canvas;
+    }
+
+    function downloadTimetablePNG() {
+      showToast('Generating smartphone timetable image...', 'info');
+
+      try {
+        const canvas = renderHighResTimetableCanvas();
+        lastExportDataUrl = canvas.toDataURL('image/png');
+
+        const cls = db.classes.find(c => c.id === activeClassId);
+        const namePart = currentViewMode === 'class' ? (cls ? cls.name : 'Batch') : 'FacultySchedule';
+        lastExportFilename = `SUPER30_${namePart.replace(/[^a-zA-Z0-9]/g, '_')}_${activeDate}.png`;
+
+        canvas.toBlob(blob => {
+          lastExportBlob = blob;
+          const previewImg = document.getElementById('exportPreviewImg');
+          if (previewImg) previewImg.src = lastExportDataUrl;
+
+          openModal('modalExportPreview');
+          showToast('Timetable Image Ready!', 'success');
+        }, 'image/png');
+      } catch (err) {
+        console.error('Export failed', err);
+        showToast('Failed to generate image', 'error');
+      }
+    }
+
+    /* -------------------------------------------------------------
+       STORAGE & SHARING ENGINE
+       ------------------------------------------------------------- */
+    let storagePermissionGranted = false;
+
+    function isAndroidAppEnvironment() {
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isWebView = /wv|Version\/[\d.]+/i.test(ua) || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+      return isAndroid && isWebView;
+    }
+
+    async function requestPermissionAndDownload() {
+      if (!lastExportDataUrl && !lastExportBlob) {
+        downloadTimetablePNG();
+        return;
+      }
+
+      const cap = window.Capacitor;
+      if (cap && cap.Plugins && cap.Plugins.Filesystem) {
+        try {
+          if (typeof cap.Plugins.Filesystem.checkPermissions === 'function') {
+            const status = await cap.Plugins.Filesystem.checkPermissions();
+            if (status.publicStorage !== 'granted') {
+              const req = await cap.Plugins.Filesystem.requestPermissions();
+              if (req.publicStorage !== 'granted') {
+                showToast('Storage permission denied by user', 'error');
+                return;
+              }
+            }
+          }
+          await executeCapacitorFileSave(cap.Plugins.Filesystem);
+          return;
+        } catch (err) {
+          console.warn('Capacitor Filesystem check/save failed, proceeding with fallback:', err);
+        }
+      }
+
+      if (!storagePermissionGranted && isAndroidAppEnvironment()) {
+        openModal('modalPermissionPrompt');
+      } else {
+        proceedFileSave();
+      }
+    }
+
+    function confirmPermissionAndProceed() {
+      storagePermissionGranted = true;
+      closeModal('modalPermissionPrompt');
+      proceedFileSave();
+    }
+
+    async function executeCapacitorFileSave(Filesystem) {
+      showToast('Saving to device storage...', 'info');
+      try {
+        const base64Data = lastExportDataUrl.replace(/^data:image\/png;base64,/, '');
+        await Filesystem.writeFile({
+          path: `Download/${lastExportFilename}`,
+          data: base64Data,
+          directory: 'DOCUMENTS',
+          recursive: true
+        }).catch(async () => {
+          return await Filesystem.writeFile({
+            path: lastExportFilename,
+            data: base64Data,
+            directory: 'DOCUMENTS',
+            recursive: true
+          });
+        });
+
+        showToast(`Saved to phone: ${lastExportFilename}!`, 'success');
+      } catch (e) {
+        console.error('Capacitor write error, trying system share fallback', e);
+        proceedFileSave();
+      }
+    }
+
+    async function proceedFileSave() {
+      showToast('Saving timetable image...', 'info');
+
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (!isMobile) {
+        try {
+          const blobUrl = URL.createObjectURL(lastExportBlob);
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = lastExportFilename;
+          document.body.appendChild(link);
+          link.click();
+          setTimeout(() => {
+            document.body.removeChild(link);
+            URL.revokeObjectURL(blobUrl);
+          }, 400);
+          showToast('Image downloaded successfully!', 'success');
+          return;
+        } catch (e) {
+          console.warn('Desktop download failed, trying base64 fallback', e);
+        }
+      }
+
+      if (lastExportBlob && navigator.canShare && navigator.canShare({ files: [new File([lastExportBlob], lastExportFilename, { type: 'image/png' })] })) {
+        try {
+          const file = new File([lastExportBlob], lastExportFilename, { type: 'image/png' });
+          await navigator.share({
+            files: [file],
+            title: 'SUPER 30 ACADEMY Timetable',
+            text: `SUPER 30 ACADEMY Timetable (${getPrettyDate(activeDate)})`
+          });
+          showToast('Image saved / shared successfully!', 'success');
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+          console.warn('Native share failed, falling back to direct anchor and long-press', err);
+        }
+      }
+
+      try {
+        if (lastExportBlob) {
+          const blobUrl = URL.createObjectURL(lastExportBlob);
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = lastExportFilename;
+          document.body.appendChild(link);
+          link.click();
+          setTimeout(() => {
+            document.body.removeChild(link);
+            URL.revokeObjectURL(blobUrl);
+          }, 400);
+        }
+      } catch (e) {
+        console.warn('Direct blob anchor failed', e);
+      }
+
+      try {
+        if (lastExportDataUrl) {
+          const link = document.createElement('a');
+          link.href = lastExportDataUrl;
+          link.download = lastExportFilename;
+          document.body.appendChild(link);
+          link.click();
+          setTimeout(() => {
+            document.body.removeChild(link);
+          }, 400);
+        }
+      } catch (err) {
+        console.warn('Data URL anchor download failed', err);
+      }
+
+      showToast('Image ready! If download does not start, touch & hold the image to save.', 'info');
+    }
+
+    function mobileSaveOrDownload() {
+      requestPermissionAndDownload();
+    }
+
+    function shareImageDirectToWhatsApp() {
+      if (!lastExportBlob) {
+        downloadTimetablePNG();
+        return;
+      }
+
+      const file = new File([lastExportBlob], lastExportFilename, { type: 'image/png' });
+      const cls = db.classes.find(c => c.id === activeClassId);
+      const name = currentViewMode === 'class' ? (cls ? cls.name : 'Class') : (db.teachers.find(t => t.id === activeTeacherId)?.name || 'Faculty');
+      const shareTitle = `SUPER 30 ACADEMY - ${name} Timetable`;
+      const shareText = `🎓 *SUPER 30 ACADEMY, KARAD*\n🗓️ *Date:* ${getPrettyDate(activeDate)}\n📌 *Schedule:* ${name}\n🌟 *Created by Ram Sir*`;
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({
+          files: [file],
+          title: shareTitle,
+          text: shareText
+        }).then(() => {
+          showToast('Opening share options / WhatsApp...', 'success');
+        }).catch(err => {
+          if (err.name !== 'AbortError') {
+            console.warn('Native file share failed, redirecting to WhatsApp chat', err);
+            shareViaWhatsApp();
+          }
+        });
+      } else {
+        showToast('Direct file sharing not supported on this browser. Opening WhatsApp text...', 'info');
+        shareViaWhatsApp();
+      }
+    }
+
+    function notifyLongPressHint() {
+      showToast('Touch and hold (long-press) the picture above to choose "Save Image"', 'info');
+    }
+
+    function shareViaWhatsApp() {
+      const cls = db.classes.find(c => c.id === activeClassId);
+      const name = cls ? cls.name : 'SUPER 30 BATCH';
+      const dailyData = getOrCreateDailySchedule(activeDate, activeClassId);
+      const slots = dailyData.slots || [];
+      const assigns = dailyData.assignments || {};
+
+      let msg = `🎓 *SUPER 30 ACADEMY, KARAD*\n`;
+      msg += `📌 *Daily Timetable Schedule*\n`;
+      msg += `🌟 *Created by Ram Sir*\n`;
+      msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
+      msg += `📚 *Batch:* ${name}\n`;
+      msg += `🗓️ *Date:* ${getPrettyDate(activeDate)}\n`;
+      msg += `━━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+      const sorted = [...slots].sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+      sorted.forEach(s => {
+        const time = formatSlotRange(s.start, s.end);
+        if (s.type === 'recess') {
+          msg += `☕ *${time}* ➔ *RECESS*\n\n`;
+        } else if (s.type === 'study') {
+          msg += `📖 *${time}* ➔ *STUDY:* ${s.label || 'Self-Study Session'}\n\n`;
+        } else {
+          const assign = assigns[s.id] || {};
+          const t = db.teachers.find(item => item.id === assign.teacherId)?.name || 'TBA';
+          const sub = assign.subject || 'TBA';
+          msg += `📚 *${time}*\n   • Subject: *${sub}*\n   • Faculty: *${t}*\n\n`;
+        }
+      });
+
+      msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
+      msg += `📍 *SUPER 30 ACADEMY, KARAD*\n`;
+      msg += `💡 Strive for Excellence in JEE & NEET!`;
+
+      const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    /* -------------------------------------------------------------
+       THEMES & SELECTORS
+       ------------------------------------------------------------- */
+    function populateSelectors() {
+      const editClass = document.getElementById('editClassSelect');
+      const viewClass = document.getElementById('viewClassSelect');
+      const viewTeacher = document.getElementById('viewTeacherSelect');
+
+      if (editClass) editClass.innerHTML = db.classes.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      if (viewClass) viewClass.innerHTML = db.classes.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      if (viewTeacher) viewTeacher.innerHTML = db.teachers.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+
+      if (editClass) editClass.value = activeClassId;
+      if (viewClass) viewClass.value = activeClassId;
+      if (viewTeacher) viewTeacher.value = activeTeacherId;
+    }
+
+    function onEditClassChange(val) {
+      activeClassId = val;
+      const viewClass = document.getElementById('viewClassSelect');
+      if (viewClass) viewClass.value = val;
+      renderEditTimetable();
+      renderExportView();
+    }
+
+    function onViewClassChange(val) {
+      activeClassId = val;
+      const editClass = document.getElementById('editClassSelect');
+      if (editClass) editClass.value = val;
+      renderEditTimetable();
+      renderExportView();
+    }
+
+    function onViewTeacherChange(val) {
+      activeTeacherId = val;
+      renderExportView();
+    }
+
+    function onDateChange(val) {
+      syncDate(val);
+    }
+
+    function changeTableStyle(styleName) {
+      const editTable = document.getElementById('mainTimetable');
+      const viewTable = document.getElementById('viewTimetable');
+      if (editTable) editTable.className = `w-full text-left border-collapse table-${styleName}`;
+      if (viewTable) viewTable.className = `w-full text-left border-collapse table-${styleName}`;
+
+      const themeMap = {
+        'modern': 'blue',
+        'aurora': 'aurora',
+        'sunset': 'sunset',
+        'cyberpunk': 'cyberpunk',
+        'emerald-glow': 'emerald-glow',
+        'cosmic': 'cosmic',
+        'gold': 'blue',
+        'clean': 'blue'
+      };
+      const matchingTheme = themeMap[styleName] || 'blue';
+      document.body.setAttribute('data-theme', matchingTheme);
+
+      const tablePreset = document.getElementById('activeTablePreset');
+      if (tablePreset) tablePreset.value = styleName;
+
+      db.tableStyle = styleName;
+      db.theme = matchingTheme;
+      saveDatabase();
+      showToast(`Applied ${styleName.replace('-', ' ').toUpperCase()} palette!`, 'info');
+    }
+
+    /* -------------------------------------------------------------
+       TAB SWITCHING
+       ------------------------------------------------------------- */
+    function switchTab(tabId) {
+      currentTab = tabId;
+      ['edit-timetable', 'view-export', 'settings'].forEach(t => {
+        const sec = document.getElementById(`section-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabId) {
+          if (sec) sec.classList.remove('hidden');
+          if (btn) btn.className = "px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 whitespace-nowrap bg-blue-50 text-blue-700 flex-shrink-0";
+        } else {
+          if (sec) sec.classList.add('hidden');
+          if (btn) btn.className = "px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap text-slate-600 hover:bg-slate-100 flex-shrink-0";
+        }
+      });
+
+      if (tabId === 'edit-timetable') renderEditTimetable();
+      if (tabId === 'view-export') renderExportView();
+      if (tabId === 'settings') renderSettingsTab();
+
+      safeCreateIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -------------------------------------------------------------
+       SETTINGS TAB
+       ------------------------------------------------------------- */
+    function renderSettingsTab() {
+      const badgeClasses = document.getElementById('badgeClassesCount');
+      const badgeTeachers = document.getElementById('badgeTeachersCount');
+      const badgeSubs = document.getElementById('badgeSubsCount');
+      if (badgeClasses) badgeClasses.innerText = db.classes.length;
+      if (badgeTeachers) badgeTeachers.innerText = db.teachers.length;
+      if (badgeSubs) badgeSubs.innerText = db.subjects.length;
+
+      const settBatch = document.getElementById('settBatchList');
+      if (settBatch) {
+        settBatch.innerHTML = db.classes.map(c => `
+          <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <span class="font-bold text-slate-800">${c.name}</span>
+            <button onclick="handleDeleteBatch('${c.id}')" class="text-rose-500 hover:text-rose-700 p-1">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      const settTeacher = document.getElementById('settTeacherList');
+      if (settTeacher) {
+        settTeacher.innerHTML = db.teachers.map(t => `
+          <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <div>
+              <div class="font-bold text-slate-800">${t.name}</div>
+              <div class="text-[10px] text-slate-400">${t.subjects || 'General'}</div>
+            </div>
+            <button onclick="handleDeleteFaculty('${t.id}')" class="text-rose-500 hover:text-rose-700 p-1">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      const settSub = document.getElementById('settSubjectList');
+      if (settSub) {
+        settSub.innerHTML = db.subjects.map(s => `
+          <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <span class="font-bold text-slate-800">${s.name}</span>
+            <button onclick="handleDeleteSubject('${s.id}')" class="text-rose-500 hover:text-rose-700 p-1">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      safeCreateIcons();
+    }
+
+    function handleAddBatch() {
+      const val = document.getElementById('newBatchNameInput').value.trim();
+      if (!val) return;
+      db.classes.push({
+        id: 'c_' + Date.now(),
+        name: val,
+        defaultSlots: [
+          { id: 's_1', start: '08:00', end: '09:00', type: 'lecture' },
+          { id: 's_2', start: '09:00', end: '10:00', type: 'lecture' },
+          { id: 's_3', start: '10:00', end: '10:30', type: 'recess', label: 'Recess' }
+        ]
+      });
+      saveDatabase();
+      document.getElementById('newBatchNameInput').value = '';
+      populateSelectors();
+      renderSettingsTab();
+      renderEditTimetable();
+      showToast(`Batch "${val}" registered!`, 'success');
+    }
+
+    function handleDeleteBatch(id) {
+      if (db.classes.length <= 1) {
+        showToast('At least one batch must remain', 'error');
+        return;
+      }
+      if (window.confirm('Delete this batch?')) {
+        db.classes = db.classes.filter(c => c.id !== id);
+        if (activeClassId === id) activeClassId = db.classes[0].id;
+        saveDatabase();
+        populateSelectors();
+        renderSettingsTab();
+        renderEditTimetable();
+        showToast('Batch removed', 'info');
+      }
+    }
+
+    function handleAddFaculty() {
+      const name = document.getElementById('newTeacherNameInput').value.trim();
+      const subs = document.getElementById('newTeacherSubsInput').value.trim();
+      if (!name) return;
+
+      db.teachers.push({
+        id: 't_' + Date.now(),
+        name,
+        subjects: subs || 'General'
+      });
+      saveDatabase();
+      document.getElementById('newTeacherNameInput').value = '';
+      document.getElementById('newTeacherSubsInput').value = '';
+      populateSelectors();
+      renderSettingsTab();
+      renderEditTimetable();
+      showToast(`Faculty "${name}" added!`, 'success');
+    }
+
+    function handleDeleteFaculty(id) {
+      if (window.confirm('Remove this faculty member?')) {
+        db.teachers = db.teachers.filter(t => t.id !== id);
+        saveDatabase();
+        populateSelectors();
+        renderSettingsTab();
+        renderEditTimetable();
+        showToast('Faculty member removed', 'info');
+      }
+    }
+
+    function handleAddSubject() {
+      const val = document.getElementById('newSubInput').value.trim();
+      if (!val) return;
+      db.subjects.push({ id: 'sub_' + Date.now(), name: val });
+      saveDatabase();
+      document.getElementById('newSubInput').value = '';
+      renderSettingsTab();
+      showToast(`Subject "${val}" added!`, 'success');
+    }
+
+    function handleDeleteSubject(id) {
+      db.subjects = db.subjects.filter(s => s.id !== id);
+      saveDatabase();
+      renderSettingsTab();
+    }
+
+    /* -------------------------------------------------------------
+       MODAL CONTROLS & HELPERS
+       ------------------------------------------------------------- */
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 text-white'
+      };
+
+      toast.className = `flex items-center gap-2 px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold transition-all transform translate-y-4 opacity-0 pointer-events-auto ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${msg}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => toast.classList.remove('translate-y-4', 'opacity-0'), 50);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 400);
+      }, 3000);
+    }
+
+    /* -------------------------------------------------------------
+       INITIAL BOOTSTRAP
+       ------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      initPwaCapabilities();
+      loadDatabase();
+
+      const selectedStyle = db.tableStyle || 'modern';
+      const tablePreset = document.getElementById('activeTablePreset');
+      if (tablePreset) tablePreset.value = selectedStyle;
+      changeTableStyle(selectedStyle);
+
+      const editDateInput = document.getElementById('activeDateInput');
+      const viewDateInput = document.getElementById('viewDateInput');
+      if (editDateInput) editDateInput.value = activeDate;
+      if (viewDateInput) viewDateInput.value = activeDate;
+
+      populateSelectors();
+      renderEditTimetable();
+      renderExportView();
+      renderSettingsTab();
+
+      const clockEl = document.getElementById('headerLiveClock');
+      if (clockEl) {
+        const updateClock = () => {
+          clockEl.innerText = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        };
+        updateClock();
+        setInterval(updateClock, 15000);
+      }
+
+      safeCreateIcons();
+    });
+  </script>
+</body>
+</html>
