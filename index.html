@@ -69,25 +69,25 @@
       overflow-x: hidden;
     }
 
-    /* Strictly constrain app shell to mobile portrait width */
+    /* Responsive app shell with generous width so edit table dropdowns are never truncated */
     .mobile-shell {
       width: 100%;
-      max-width: 430px;
+      max-width: 640px;
       margin-left: auto;
       margin-right: auto;
       min-height: 100dvh;
       box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.25);
     }
 
-    /* Mobile-optimized select styles */
+    /* Mobile-optimized select styles with clear legible width */
     .mobile-select {
-      max-width: 100%;
+      width: 100%;
+      min-width: 130px;
       text-overflow: ellipsis;
       white-space: nowrap;
-      overflow: hidden;
     }
 
-    /* Table Styles */
+    /* Vibrant Gradient Table Styles */
     .table-modern thead tr {
       background: linear-gradient(135deg, #1d4ed8, #0f172a);
       color: #ffffff;
@@ -337,11 +337,11 @@
           <table id="mainTimetable" class="w-full text-left border-collapse table-modern">
             <thead>
               <tr class="rounded-xl text-[11px] uppercase tracking-wider font-extrabold">
-                <th class="py-2.5 px-3 rounded-l-xl w-44 sm:w-48">Time Slot</th>
-                <th class="py-2.5 px-3 w-28">Category</th>
-                <th class="py-2.5 px-3">Faculty / Details</th>
-                <th class="py-2.5 px-3">Subject</th>
-                <th class="py-2.5 px-3 text-right rounded-r-xl w-28 no-print">Row Actions</th>
+                <th class="py-2.5 px-3 rounded-l-xl whitespace-nowrap min-w-[130px]">Time Slot</th>
+                <th class="py-2.5 px-2.5 whitespace-nowrap w-20">Category</th>
+                <th class="py-2.5 px-3 min-w-[145px]">Faculty / Details</th>
+                <th class="py-2.5 px-3 min-w-[155px]">Subject</th>
+                <th class="py-2.5 px-3 text-right rounded-r-xl w-24 no-print">Actions</th>
               </tr>
             </thead>
             <tbody id="editTableBody" class="divide-y divide-slate-100 text-xs font-medium">
@@ -885,7 +885,7 @@
           defaultSlots: [
             { id: 's1', start: '08:00', end: '09:00', type: 'lecture', label: '' },
             { id: 's2', start: '09:00', end: '10:00', type: 'lecture', label: '' },
-            { id: 's3', start: '10:00', end: '10:30', type: 'recess', label: 'Recess' },
+            { id: 's3', start: '10:00', end: '10:30', type: 'recess', label: 'Morning Tea Break' },
             { id: 's4', start: '10:30', end: '11:30', type: 'lecture', label: '' },
             { id: 's5', start: '11:30', end: '12:30', type: 'study', label: 'Self-Study & DPP Practice' }
           ]
@@ -896,7 +896,7 @@
           defaultSlots: [
             { id: 's2_1', start: '08:00', end: '09:00', type: 'lecture', label: '' },
             { id: 's2_2', start: '09:00', end: '10:00', type: 'lecture', label: '' },
-            { id: 's2_3', start: '10:00', end: '10:30', type: 'recess', label: 'Recess' },
+            { id: 's2_3', start: '10:00', end: '10:30', type: 'recess', label: 'Breakfast Interval' },
             { id: 's2_4', start: '10:30', end: '11:30', type: 'lecture', label: '' }
           ]
         },
@@ -906,7 +906,7 @@
           defaultSlots: [
             { id: 's3_1', start: '08:00', end: '09:15', type: 'lecture', label: '' },
             { id: 's3_2', start: '09:15', end: '10:30', type: 'lecture', label: '' },
-            { id: 's3_3', start: '10:30', end: '11:00', type: 'recess', label: 'Recess' }
+            { id: 's3_3', start: '10:30', end: '11:00', type: 'recess', label: 'Short Break' }
           ]
         }
       ],
@@ -1262,7 +1262,7 @@
             <td class="py-2.5 px-2.5 font-bold whitespace-nowrap text-slate-900 text-xs">
               <div class="flex items-center gap-1">
                 <i data-lucide="clock" class="w-3.5 h-3.5 text-blue-600 flex-shrink-0"></i>
-                <span class="text-[11px] sm:text-xs">${timeStr}</span>
+                <span class="text-xs">${timeStr}</span>
               </div>
             </td>
             <td class="py-2.5 px-2">
@@ -1270,13 +1270,13 @@
                 LEC
               </span>
             </td>
-            <td class="py-2.5 px-2 max-w-[120px] sm:max-w-xs">
-              <select onchange="updateClassSlotTeacher('${slot.id}', this.value)" class="w-full px-2 py-1 text-xs font-bold rounded-lg border ${!conflict.available ? 'border-rose-400 bg-rose-50 text-rose-800' : selTeacherId ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-slate-200 bg-slate-50'} outline-none focus:ring-1 focus:ring-blue-500 mobile-select">
+            <td class="py-2.5 px-2 min-w-[145px]">
+              <select onchange="updateClassSlotTeacher('${slot.id}', this.value)" class="w-full px-2 py-1.5 text-xs font-bold rounded-lg border ${!conflict.available ? 'border-rose-400 bg-rose-50 text-rose-800' : selTeacherId ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-slate-200 bg-slate-50'} outline-none focus:ring-1 focus:ring-blue-500 mobile-select">
                 ${teacherOpts.join('')}
               </select>
             </td>
-            <td class="py-2.5 px-2 max-w-[110px] sm:max-w-xs">
-              <select onchange="updateClassSlotSubject('${slot.id}', this.value)" ${!selTeacherId ? 'disabled' : ''} class="w-full px-2 py-1 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-40 mobile-select">
+            <td class="py-2.5 px-2 min-w-[155px]">
+              <select onchange="updateClassSlotSubject('${slot.id}', this.value)" ${!selTeacherId ? 'disabled' : ''} class="w-full px-2 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-40 mobile-select">
                 ${subjectOpts}
               </select>
             </td>
@@ -1435,7 +1435,7 @@
     }
 
     /* -------------------------------------------------------------
-       SLOT MUTATIONS
+       SLOT MUTATIONS (DECOUPLED DATE SPECIFIC)
        ------------------------------------------------------------- */
     function updateClassSlotTeacher(slotId, newTeacherId) {
       const dailyData = getOrCreateDailySchedule(activeDate, activeClassId);
@@ -1628,7 +1628,7 @@
     }
 
     /* -------------------------------------------------------------
-       PNG EXPORT (HIGH-DPI SMARTPHONE 2D CANVAS)
+       PNG EXPORT (RELIABLE HIGH-DEFINITION RENDERER & PREVIEW)
        ------------------------------------------------------------- */
     let lastExportBlob = null;
     let lastExportDataUrl = '';
@@ -1654,6 +1654,7 @@
       const titleEntity = isClassMode ? (cls ? cls.name : 'Batch') : (db.teachers.find(t => t.id === activeTeacherId)?.name || 'Faculty');
       const subLabel = isClassMode ? 'BATCH TIMETABLE' : 'FACULTY CONSOLIDATED TIMETABLE';
 
+      // Build data rows
       const rows = [];
       const daySchedule = db.dateSchedules[activeDate] || {};
 
@@ -1694,6 +1695,7 @@
         });
       }
 
+      // Smartphone Dimensions Setup (540px width x dynamic height @ 2x DPI)
       const scale = 2;
       const width = 540;
       const headerHeight = 175;
@@ -1708,9 +1710,11 @@
       const ctx = canvas.getContext('2d');
       ctx.scale(scale, scale);
 
+      // Background Card
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, width, totalHeight);
 
+      // Top Palette Header Banner
       const palette = getPaletteBannerColors();
       const grad = ctx.createLinearGradient(0, 0, width, headerHeight);
       grad.addColorStop(0, palette.g1);
@@ -1718,6 +1722,7 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, 115);
 
+      // Logo Emblem
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.roundRect(16, 16, 52, 52, 14);
@@ -1729,6 +1734,7 @@
       ctx.textBaseline = 'middle';
       ctx.fillText('S30', 42, 42);
 
+      // Academy Header Text
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = palette.text;
@@ -1743,6 +1749,7 @@
       ctx.font = '600 10.5px Plus Jakarta Sans, sans-serif';
       ctx.fillText('Smart Timetable Portal • Created by Ram Sir', 78, 72);
 
+      // Sub-bar with Target Entity and Date
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(0, 115, width, 55);
       ctx.strokeStyle = '#e2e8f0';
@@ -1760,6 +1767,7 @@
       ctx.font = '700 11.5px Plus Jakarta Sans, sans-serif';
       ctx.fillText(`Date: ${getPrettyDate(activeDate)}`, 16, 156);
 
+      // 3-Column Table Header
       const tableHeadY = 170;
       ctx.fillStyle = palette.g1;
       ctx.fillRect(10, tableHeadY + 5, width - 20, 28);
@@ -1781,6 +1789,7 @@
         currentY += emptyHeight;
       } else {
         rows.forEach((row, i) => {
+          // Row Background Striping
           if (row.type === 'recess') {
             ctx.fillStyle = '#fef3c7';
           } else if (row.type === 'study') {
@@ -1790,6 +1799,7 @@
           }
           ctx.fillRect(10, currentY, width - 20, rowHeight - 2);
 
+          // Row Bottom Border
           ctx.strokeStyle = '#e2e8f0';
           ctx.lineWidth = 0.8;
           ctx.beginPath();
@@ -1797,11 +1807,13 @@
           ctx.lineTo(width - 10, currentY + rowHeight - 2);
           ctx.stroke();
 
+          // Time Slot Column
           ctx.fillStyle = '#0f172a';
           ctx.font = '800 11px Plus Jakarta Sans, sans-serif';
           ctx.fillText(row.time, 18, currentY + 30);
 
           if (row.type === 'recess') {
+            // RECESS BADGE & LABEL
             ctx.fillStyle = '#d97706';
             ctx.beginPath();
             ctx.roundRect(190, currentY + 16, 56, 19, 6);
@@ -1815,6 +1827,7 @@
             ctx.font = 'italic 700 11.5px Plus Jakarta Sans, sans-serif';
             ctx.fillText(row.label || 'Recess', 255, currentY + 30);
           } else if (row.type === 'study') {
+            // STUDY SESSION BADGE & LABEL
             ctx.fillStyle = '#7e22ce';
             ctx.beginPath();
             ctx.roundRect(190, currentY + 16, 92, 19, 6);
@@ -1828,6 +1841,7 @@
             ctx.font = '700 11px Plus Jakarta Sans, sans-serif';
             ctx.fillText(row.label || 'Self-Study & Problem Solving', 290, currentY + 30);
           } else {
+            // LECTURE: TEACHER & SUBJECT
             ctx.fillStyle = '#1e293b';
             ctx.font = '800 11.5px Plus Jakarta Sans, sans-serif';
             ctx.fillText(row.col2, 190, currentY + 30);
@@ -1841,6 +1855,7 @@
         });
       }
 
+      // Official Footer
       const footerY = currentY + 12;
       ctx.strokeStyle = '#cbd5e1';
       ctx.lineWidth = 1;
@@ -1886,10 +1901,11 @@
     }
 
     /* -------------------------------------------------------------
-       STORAGE & SHARING ENGINE
+       PERMISSION SYSTEM & MOBILE DOWNLOAD ENGINE
        ------------------------------------------------------------- */
     let storagePermissionGranted = false;
 
+    // Detect if running inside an Android WebView / APK wrapper
     function isAndroidAppEnvironment() {
       const ua = navigator.userAgent || '';
       const isAndroid = /Android/i.test(ua);
@@ -1903,6 +1919,7 @@
         return;
       }
 
+      // Check if Capacitor native bridge is present
       const cap = window.Capacitor;
       if (cap && cap.Plugins && cap.Plugins.Filesystem) {
         try {
@@ -1923,6 +1940,7 @@
         }
       }
 
+      // If in Android WebView or prompt not yet displayed, ask user before saving
       if (!storagePermissionGranted && isAndroidAppEnvironment()) {
         openModal('modalPermissionPrompt');
       } else {
@@ -1940,12 +1958,14 @@
       showToast('Saving to device storage...', 'info');
       try {
         const base64Data = lastExportDataUrl.replace(/^data:image\/png;base64,/, '');
-        await Filesystem.writeFile({
+        // Write file into DOCUMENTS or PICTURES
+        const res = await Filesystem.writeFile({
           path: `Download/${lastExportFilename}`,
           data: base64Data,
           directory: 'DOCUMENTS',
           recursive: true
         }).catch(async () => {
+          // Fallback to root DOCUMENTS
           return await Filesystem.writeFile({
             path: lastExportFilename,
             data: base64Data,
@@ -1964,6 +1984,7 @@
     async function proceedFileSave() {
       showToast('Saving timetable image...', 'info');
 
+      // Check if on PC / standard desktop browser: standard instant download works perfectly
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       if (!isMobile) {
         try {
@@ -1984,6 +2005,8 @@
         }
       }
 
+      // For Android Mobile / WebView:
+      // Try Native Web Share API first (Android OS natively handles saving to Gallery/Files or WhatsApp)
       if (lastExportBlob && navigator.canShare && navigator.canShare({ files: [new File([lastExportBlob], lastExportFilename, { type: 'image/png' })] })) {
         try {
           const file = new File([lastExportBlob], lastExportFilename, { type: 'image/png' });
@@ -1995,11 +2018,15 @@
           showToast('Image saved / shared successfully!', 'success');
           return;
         } catch (err) {
-          if (err.name === 'AbortError') return;
+          if (err.name === 'AbortError') {
+            // User cancelled the share dialog
+            return;
+          }
           console.warn('Native share failed, falling back to direct anchor and long-press', err);
         }
       }
 
+      // Fallback 1: Try Blob Object URL anchor download
       try {
         if (lastExportBlob) {
           const blobUrl = URL.createObjectURL(lastExportBlob);
@@ -2017,6 +2044,7 @@
         console.warn('Direct blob anchor failed', e);
       }
 
+      // Fallback 2: Direct Data URL anchor
       try {
         if (lastExportDataUrl) {
           const link = document.createElement('a');
@@ -2032,6 +2060,7 @@
         console.warn('Data URL anchor download failed', err);
       }
 
+      // Provide clear feedback and fallback instructions
       showToast('Image ready! If download does not start, touch & hold the image to save.', 'info');
     }
 
@@ -2039,6 +2068,25 @@
       requestPermissionAndDownload();
     }
 
+    function mobileShareImageOrWhatsApp() {
+      if (lastExportBlob && navigator.canShare && navigator.canShare({ files: [new File([lastExportBlob], lastExportFilename, { type: 'image/png' })] })) {
+        const file = new File([lastExportBlob], lastExportFilename, { type: 'image/png' });
+        navigator.share({
+          files: [file],
+          title: 'SUPER 30 ACADEMY Timetable',
+          text: `SUPER 30 ACADEMY Timetable for ${getPrettyDate(activeDate)} (Created by Ram Sir)`
+        }).then(() => {
+          showToast('Shared successfully!', 'success');
+        }).catch(err => {
+          console.warn('Native share dismissed', err);
+        });
+      } else {
+        // Fallback to WhatsApp broadcast
+        shareViaWhatsApp();
+      }
+    }
+
+    // Direct WhatsApp share function with Image file attachment via Web Share API
     function shareImageDirectToWhatsApp() {
       if (!lastExportBlob) {
         downloadTimetablePNG();
@@ -2065,6 +2113,7 @@
           }
         });
       } else {
+        // Fallback: Opens WhatsApp with preformatted text schedule
         showToast('Direct file sharing not supported on this browser. Opening WhatsApp text...', 'info');
         shareViaWhatsApp();
       }
