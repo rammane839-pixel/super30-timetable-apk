@@ -69,22 +69,22 @@
       overflow-x: hidden;
     }
 
-    /* Strictly constrain app shell to mobile portrait width */
+    /* Responsive app shell with generous width so edit table dropdowns are never truncated */
     .mobile-shell {
       width: 100%;
-      max-width: 430px;
+      max-width: 640px;
       margin-left: auto;
       margin-right: auto;
       min-height: 100dvh;
       box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.25);
     }
 
-    /* Mobile-optimized select styles */
+    /* Mobile-optimized select styles with clear legible width */
     .mobile-select {
-      max-width: 100%;
+      width: 100%;
+      min-width: 130px;
       text-overflow: ellipsis;
       white-space: nowrap;
-      overflow: hidden;
     }
 
     /* Table Styles */
@@ -337,11 +337,11 @@
           <table id="mainTimetable" class="w-full text-left border-collapse table-modern">
             <thead>
               <tr class="rounded-xl text-[11px] uppercase tracking-wider font-extrabold">
-                <th class="py-2.5 px-3 rounded-l-xl w-44 sm:w-48">Time Slot</th>
-                <th class="py-2.5 px-3 w-28">Category</th>
-                <th class="py-2.5 px-3">Faculty / Details</th>
-                <th class="py-2.5 px-3">Subject</th>
-                <th class="py-2.5 px-3 text-right rounded-r-xl w-28 no-print">Row Actions</th>
+                <th class="py-2.5 px-3 rounded-l-xl whitespace-nowrap min-w-[130px]">Time Slot</th>
+                <th class="py-2.5 px-2.5 whitespace-nowrap w-20">Category</th>
+                <th class="py-2.5 px-3 min-w-[145px]">Faculty / Details</th>
+                <th class="py-2.5 px-3 min-w-[155px]">Subject</th>
+                <th class="py-2.5 px-3 text-right rounded-r-xl w-24 no-print">Actions</th>
               </tr>
             </thead>
             <tbody id="editTableBody" class="divide-y divide-slate-100 text-xs font-medium">
@@ -1262,7 +1262,7 @@
             <td class="py-2.5 px-2.5 font-bold whitespace-nowrap text-slate-900 text-xs">
               <div class="flex items-center gap-1">
                 <i data-lucide="clock" class="w-3.5 h-3.5 text-blue-600 flex-shrink-0"></i>
-                <span class="text-[11px] sm:text-xs">${timeStr}</span>
+                <span class="text-xs">${timeStr}</span>
               </div>
             </td>
             <td class="py-2.5 px-2">
@@ -1270,13 +1270,13 @@
                 LEC
               </span>
             </td>
-            <td class="py-2.5 px-2 max-w-[120px] sm:max-w-xs">
-              <select onchange="updateClassSlotTeacher('${slot.id}', this.value)" class="w-full px-2 py-1 text-xs font-bold rounded-lg border ${!conflict.available ? 'border-rose-400 bg-rose-50 text-rose-800' : selTeacherId ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-slate-200 bg-slate-50'} outline-none focus:ring-1 focus:ring-blue-500 mobile-select">
+            <td class="py-2.5 px-2 min-w-[145px]">
+              <select onchange="updateClassSlotTeacher('${slot.id}', this.value)" class="w-full px-2 py-1.5 text-xs font-bold rounded-lg border ${!conflict.available ? 'border-rose-400 bg-rose-50 text-rose-800' : selTeacherId ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-slate-200 bg-slate-50'} outline-none focus:ring-1 focus:ring-blue-500 mobile-select">
                 ${teacherOpts.join('')}
               </select>
             </td>
-            <td class="py-2.5 px-2 max-w-[110px] sm:max-w-xs">
-              <select onchange="updateClassSlotSubject('${slot.id}', this.value)" ${!selTeacherId ? 'disabled' : ''} class="w-full px-2 py-1 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-40 mobile-select">
+            <td class="py-2.5 px-2 min-w-[155px]">
+              <select onchange="updateClassSlotSubject('${slot.id}', this.value)" ${!selTeacherId ? 'disabled' : ''} class="w-full px-2 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-40 mobile-select">
                 ${subjectOpts}
               </select>
             </td>
